@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESG 프로그램 소개서 요청 | 브이드림</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="vdreeam.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- TOP NAV -->
+  <nav class="navigation">
+    <div class="mo-nav main-page">
+      <div class="mo-nav-spacer"></div>
+      <a href="#" class="logo mo-logo">
+        <img src="logo_m.png" alt="로고">
+      </a>
+      <div class="nav">
+        <button class="nav-btn" id="moMenuBtn" aria-label="메뉴 열기">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M3 5h14M3 10h14M3 15h14" stroke="#111827" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="nav__overlay" id="moMenuOverlay" style="display:none;"></div>
+      <div class="nav__list" id="moMenuList" style="display:none;">
+        <a href="#">회사소개</a>
+        <a href="#">V-MATCH</a>
+        <a href="#">V-WORK</a>
+        <a href="index.html" class="on">B2B 솔루션</a>
+        <a href="#">BLOG</a>
+      </div>
+    </div>
+
+    <div class="pc-nav-wrapper">
+      <div class="nav-background main-page">
+        <div class="pc-nav">
+          <a href="#" class="logo">
+            <img src="logo.png" alt="로고">
+          </a>
+          <div class="nav">
+            <a href="#">회사소개</a>
+            <a href="#">V-MATCH</a>
+            <a href="#">V-WORK</a>
+            <a href="index.html" class="on">B2B 솔루션</a>
+            <a href="#">BLOG</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="main-wrapper">
+    <!-- SUB NAV -->
+    <div class="snb">
+      <div class="snb-inner">
+        <a href="index.html" class="active">ESG 프로그램</a>
+        <a href="#">장애인 고용 신고 대행</a>
+        <a href="#">API 요청</a>
+        <a href="#">계약서 작성 가이드</a>
+        <a href="#">연구 협업/장애인 실증</a>
+        <a href="#">V-WORK</a>
+      </div>
+    </div>
+
+    <div class="apply-wrap">
+      <div style="margin-bottom: 2.5rem;">
+        <h2 style="font-size: 1.6rem; font-weight: 800; color: var(--gray-900); margin-bottom: 0.5rem;">ESG 프로그램 소개서 요청</h2>
+        <p style="color: var(--gray-500); font-size: 1.125rem; line-height: 1.7;">관심 있으신 프로그램을 선택하시면 담당자가 맞춤형 소개서를 보내드립니다.<br>영업일 기준 1~2일 내에 연락드립니다.</p>
+      </div>
+
+      <form id="applyForm">
+
+        <!-- 기업 정보 -->
+        <div class="form-section">
+          <h3 class="form-section-title">기업 정보</h3>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="companyName">기업명 <span style="color:#e53e3e">*</span></label>
+              <input class="form-input" type="text" id="companyName" name="companyName" placeholder="기업명을 입력해주세요" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="bizNumber">사업자등록번호 <span style="color:#e53e3e">*</span></label>
+              <input class="form-input" type="text" id="bizNumber" name="bizNumber" placeholder="000-00-00000" maxlength="12" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="companyType">기업 유형 <span style="color:#e53e3e">*</span></label>
+              <select class="form-select" id="companyType" name="companyType" required>
+                <option value="" disabled selected>선택해주세요</option>
+                <option>대기업</option>
+                <option>중견기업</option>
+                <option>중소기업</option>
+                <option>스타트업</option>
+                <option>공공기관·공기업</option>
+                <option>비영리·재단</option>
+                <option>기타</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="industry">업종 <span style="color:#e53e3e">*</span></label>
+              <input class="form-input" type="text" id="industry" name="industry" placeholder="예: IT·소프트웨어, 금융, 제조 등" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="location">소재지</label>
+            <input class="form-input" type="text" id="location" name="location" placeholder="예: 서울 강남구">
+          </div>
+        </div>
+
+        <!-- 담당자 정보 -->
+        <div class="form-section">
+          <h3 class="form-section-title">담당자 정보</h3>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="contactName">이름 <span style="color:#e53e3e">*</span></label>
+              <input class="form-input" type="text" id="contactName" name="contactName" placeholder="담당자 이름" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="contactPosition">직책</label>
+              <input class="form-input" type="text" id="contactPosition" name="contactPosition" placeholder="예: 팀장, 대리">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="contactPhone">연락처 <span style="color:#e53e3e">*</span></label>
+              <input class="form-input" type="tel" id="contactPhone" name="contactPhone" placeholder="010-0000-0000" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="contactEmail">이메일 <span style="color:#e53e3e">*</span></label>
+              <input class="form-input" type="email" id="contactEmail" name="contactEmail" placeholder="example@company.com" required>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flip 사용 여부 -->
+        <div class="form-section">
+          <h3 class="form-section-title">V-Dream Flip 사용 여부</h3>
+          <div class="radio-group">
+            <label class="radio-item">
+              <input type="radio" name="flipStatus" value="사용중">
+              <span>사용 중</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="flipStatus" value="미사용">
+              <span>미사용</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="flipStatus" value="도입검토중">
+              <span>도입 검토 중</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 관심 프로그램 -->
+        <div class="form-section">
+          <h3 class="form-section-title">관심 프로그램</h3>
+          <p style="font-size:1.125rem; color:var(--gray-500); margin-bottom:1rem;">소개서를 받고 싶은 프로그램을 선택해주세요. (복수 선택 가능)</p>
+          <div class="checkbox-grid" id="programCheckboxes">
+            <label class="checkbox-item">
+              <input type="checkbox" name="programs" value="장애인 아티스트 특별 전시">
+              <span>장애인 아티스트 특별 전시</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="programs" value="배리어프리 콘서트 & 매칭 공연">
+              <span>배리어프리 콘서트 &amp; 매칭 공연</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="programs" value="원스톱 사내 장애인 고용·소통 워크숍">
+              <span>원스톱 사내 장애인 고용·소통 워크숍</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="programs" value="배리어프리 IT·웹 접근성 해커톤 대회">
+              <span>배리어프리 IT·웹 접근성 해커톤 대회</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="programs" value="스포츠 연계 '임직원 X 선수' 매치 Day">
+              <span>스포츠 연계 '임직원 X 선수' 매치 Day</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="programs" value="장애인 가족 대상 '인생 사진관' 팝업">
+              <span>장애인 가족 대상 '인생 사진관' 팝업</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="programs" value="'가치소비' 사내 플리마켓 & 팝업스토어">
+              <span>'가치소비' 사내 플리마켓 &amp; 팝업스토어</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="programs" value="장애인 바리스타 카페 팝업">
+              <span>장애인 바리스타 카페 팝업</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="programs" value="점자·수어 원데이 클래스">
+              <span>점자·수어 원데이 클래스</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="programs" value="장애인 직무 전문가 멘토 특강">
+              <span>장애인 직무 전문가 멘토 특강</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="programs" value="장애 인식 개선 보드게임·퀴즈 대회">
+              <span>장애 인식 개선 보드게임·퀴즈 대회</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="programs" value="장애인 셰프와 함께하는 요리·제빵 클래스">
+              <span>장애인 셰프와 함께하는 요리·제빵 클래스</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 희망 시기 -->
+        <div class="form-section">
+          <h3 class="form-section-title">희망 시기</h3>
+          <div class="form-group">
+            <select class="form-select" id="desiredTiming" name="desiredTiming">
+              <option value="" disabled selected>희망 진행 시기를 선택해주세요</option>
+              <option>1개월 이내</option>
+              <option>1~3개월 이내</option>
+              <option>3~6개월 이내</option>
+              <option>6개월 이후</option>
+              <option>미정</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 추가 문의 -->
+        <div class="form-section">
+          <h3 class="form-section-title">추가 문의사항</h3>
+          <div class="form-group">
+            <textarea class="form-textarea" id="inquiry" name="inquiry" rows="4" placeholder="프로그램 규모, 예산, 특별 요청사항 등 자유롭게 작성해주세요."></textarea>
+          </div>
+        </div>
+
+        <!-- 개인정보 동의 -->
+        <div class="form-section" style="margin-bottom:0;">
+          <h3 class="form-section-title">개인정보 수집·이용 동의 <span style="color:#e53e3e">*</span></h3>
+          <div style="font-size:0.82rem; color:var(--gray-500); line-height:1.8; background:var(--gray-100); border-radius:8px; padding:14px 16px; margin-bottom:0.75rem;">
+            수집 항목: 기업명, 사업자등록번호, 기업 유형, 업종, 소재지, 담당자 이름, 직책, 연락처, 이메일<br>
+            수집 목적: ESG 프로젝트 소개서 발송 및 상담<br>
+            보유 기간: 요청 처리 완료 후 1년
+          </div>
+          <label class="checkbox-item">
+            <input type="checkbox" id="consentCheck" name="consent" required>
+            <span style="font-size:16px;">개인정보 수집·이용에 동의합니다.</span>
+          </label>
+        </div>
+
+        <button type="submit" class="submit-btn">요청하기 <i class="fa-regular fa-envelope"></i></button>
+
+      </form>
+
+      <div id="successMsg" style="display:none; text-align:center; padding: 3rem 1rem;">
+        <div style="font-size: 2.5rem; margin-bottom:1rem;">✅</div>
+        <h3 style="font-size:1.3rem; font-weight:800; color:var(--gray-900); margin-bottom:0.5rem;">소개서 요청이 완료되었습니다!</h3>
+        <p style="color:var(--gray-500); font-size:0.95rem; line-height:1.7;">영업일 기준 1~2일 내에 담당자가 연락드리겠습니다.<br>브이드림과 함께 진정성 있는 ESG를 만들어가요.</p>
+        <a href="index.html" style="display:inline-block; margin-top:1.5rem; background:#007c70; color:#fff; padding:12px 28px; border-radius:8px; font-weight:700; font-size:0.95rem;">프로그램 더 보기</a>
+      </div>
+    </div>
+
+    <footer>
+      <strong>브이드림</strong><br>
+      장애인과 기업이 함께 만드는 진정성 있는 ESG 상생 프로그램<br><br>
+      © 2025 V-Dream. All rights reserved.
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Mobile menu
+      var menuBtn = document.getElementById('moMenuBtn');
+      var overlay = document.getElementById('moMenuOverlay');
+      var menuList = document.getElementById('moMenuList');
+      if (menuBtn && overlay && menuList) {
+        menuBtn.addEventListener('click', function () {
+          var isOpen = menuList.style.display === 'flex';
+          menuList.style.display = isOpen ? 'none' : 'flex';
+          overlay.style.display  = isOpen ? 'none' : 'block';
+        });
+        overlay.addEventListener('click', function () {
+          menuList.style.display = 'none';
+          overlay.style.display  = 'none';
+        });
+      }
+
+      // Pre-fill checkboxes from localStorage
+      var saved = [];
+      try { saved = JSON.parse(localStorage.getItem('selectedPrograms') || '[]'); } catch(e) {}
+      if (saved.length > 0) {
+        var checkboxes = document.querySelectorAll('input[name="programs"]');
+        checkboxes.forEach(function (cb) {
+          if (saved.indexOf(cb.value) !== -1) cb.checked = true;
+        });
+      }
+
+      // Auto-format 사업자등록번호
+      var bizInput = document.getElementById('bizNumber');
+      if (bizInput) {
+        bizInput.addEventListener('input', function () {
+          var val = this.value.replace(/\D/g, '').substring(0, 10);
+          if (val.length > 5) val = val.substring(0,3) + '-' + val.substring(3,5) + '-' + val.substring(5);
+          else if (val.length > 3) val = val.substring(0,3) + '-' + val.substring(3);
+          this.value = val;
+        });
+      }
+
+      // Form submit
+      var form = document.getElementById('applyForm');
+      var successMsg = document.getElementById('successMsg');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        form.style.display = 'none';
+        successMsg.style.display = 'block';
+        localStorage.removeItem('selectedPrograms');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+  </script>
+
+</body>
+</html>

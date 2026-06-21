@@ -1,0 +1,224 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "시각장애인을 위한 직업은 보조공학기기의 발달로 점차 다양해지고 있습니다.\n\n주요 직업들은 다음과 같습니다.\n*   **안마사**: 전통적으로 시각장애인에게 가장 잘 알려진 직업입니다.\n*   **사무직**: 화면 낭독 프로그램 등 보조공학 기술 덕분에 사무행정, 정보관리 분야로 진출하는 시각장애인이 늘고 있습니다.\n*   **상담사**: 전화 상담원, 텔레마케터, 고객상담원 등으로 활동할 수 있습니다.\n*   **교사/강사**: 교육 분야에서 활동하는 시각장애인도 있습니다.\n*   **예술 분야**: 성우, 가수, 합창단 등으로 활동하는 경우도 있습니다.\n\n이 외에도 보조 장비를 활용하여 컴퓨터 화면이나 종이 텍스트 읽기, 물체 식별, 계산, 정보 기록, 부품 조립 및 품질 검사, 전화 상담 등의 업무를 수행할 수 있습니다.\n\n시각장애인의 취업을 돕기 위한 다양한 지원 프로그램도 있습니다. 한국시각장애인연합회 나 경기도시각장애인복지관, 종로구시각장애인취업역량강화센터 등에서 직업재활, 직업훈련, 취업알선 등의 서비스를 제공하고 있습니다. 한국장애인고용공단에서는 '장애인 취업성공패키지'를 통해 취업 상담, 직업 평가, 훈련, 취업 알선 등 통합적인 취업 지원을 받을 수 있습니다.\n\n이러한 취업 지원 프로그램에 대해 더 자세히 알아볼까요?"
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0,
+      "groundingMetadata": {
+        "searchEntryPoint": {
+          "renderedContent": "\u003cstyle\u003e\n.container {\n  align-items: center;\n  border-radius: 8px;\n  display: flex;\n  font-family: Google Sans, Roboto, sans-serif;\n  font-size: 14px;\n  line-height: 20px;\n  padding: 8px 12px;\n}\n.chip {\n  display: inline-block;\n  border: solid 1px;\n  border-radius: 16px;\n  min-width: 14px;\n  padding: 5px 16px;\n  text-align: center;\n  user-select: none;\n  margin: 0 8px;\n  -webkit-tap-highlight-color: transparent;\n}\n.carousel {\n  overflow: auto;\n  scrollbar-width: none;\n  white-space: nowrap;\n  margin-right: -12px;\n}\n.headline {\n  display: flex;\n  margin-right: 4px;\n}\n.gradient-container {\n  position: relative;\n}\n.gradient {\n  position: absolute;\n  transform: translate(3px, -9px);\n  height: 36px;\n  width: 9px;\n}\n@media (prefers-color-scheme: light) {\n  .container {\n    background-color: #fafafa;\n    box-shadow: 0 0 0 1px #0000000f;\n  }\n  .headline-label {\n    color: #1f1f1f;\n  }\n  .chip {\n    background-color: #ffffff;\n    border-color: #d2d2d2;\n    color: #5e5e5e;\n    text-decoration: none;\n  }\n  .chip:hover {\n    background-color: #f2f2f2;\n  }\n  .chip:focus {\n    background-color: #f2f2f2;\n  }\n  .chip:active {\n    background-color: #d8d8d8;\n    border-color: #b6b6b6;\n  }\n  .logo-dark {\n    display: none;\n  }\n  .gradient {\n    background: linear-gradient(90deg, #fafafa 15%, #fafafa00 100%);\n  }\n}\n@media (prefers-color-scheme: dark) {\n  .container {\n    background-color: #1f1f1f;\n    box-shadow: 0 0 0 1px #ffffff26;\n  }\n  .headline-label {\n    color: #fff;\n  }\n  .chip {\n    background-color: #2c2c2c;\n    border-color: #3c4043;\n    color: #fff;\n    text-decoration: none;\n  }\n  .chip:hover {\n    background-color: #353536;\n  }\n  .chip:focus {\n    background-color: #353536;\n  }\n  .chip:active {\n    background-color: #464849;\n    border-color: #53575b;\n  }\n  .logo-light {\n    display: none;\n  }\n  .gradient {\n    background: linear-gradient(90deg, #1f1f1f 15%, #1f1f1f00 100%);\n  }\n}\n\u003c/style\u003e\n\u003cdiv class=\"container\"\u003e\n  \u003cdiv class=\"headline\"\u003e\n    \u003csvg class=\"logo-light\" width=\"18\" height=\"18\" viewBox=\"9 9 35 35\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n      \u003cpath fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M42.8622 27.0064C42.8622 25.7839 42.7525 24.6084 42.5487 23.4799H26.3109V30.1568H35.5897C35.1821 32.3041 33.9596 34.1222 32.1258 35.3448V39.6864H37.7213C40.9814 36.677 42.8622 32.2571 42.8622 27.0064V27.0064Z\" fill=\"#4285F4\"/\u003e\n      \u003cpath fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M26.3109 43.8555C30.9659 43.8555 34.8687 42.3195 37.7213 39.6863L32.1258 35.3447C30.5898 36.3792 28.6306 37.0061 26.3109 37.0061C21.8282 37.0061 18.0195 33.9811 16.6559 29.906H10.9194V34.3573C13.7563 39.9841 19.5712 43.8555 26.3109 43.8555V43.8555Z\" fill=\"#34A853\"/\u003e\n      \u003cpath fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M16.6559 29.8904C16.3111 28.8559 16.1074 27.7588 16.1074 26.6146C16.1074 25.4704 16.3111 24.3733 16.6559 23.3388V18.8875H10.9194C9.74388 21.2072 9.06992 23.8247 9.06992 26.6146C9.06992 29.4045 9.74388 32.022 10.9194 34.3417L15.3864 30.8621L16.6559 29.8904V29.8904Z\" fill=\"#FBBC05\"/\u003e\n      \u003cpath fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M26.3109 16.2386C28.85 16.2386 31.107 17.1164 32.9095 18.8091L37.8466 13.8719C34.853 11.082 30.9659 9.3736 26.3109 9.3736C19.5712 9.3736 13.7563 13.245 10.9194 18.8875L16.6559 23.3388C18.0195 19.2636 21.8282 16.2386 26.3109 16.2386V16.2386Z\" fill=\"#EA4335\"/\u003e\n    \u003c/svg\u003e\n    \u003csvg class=\"logo-dark\" width=\"18\" height=\"18\" viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n      \u003ccircle cx=\"24\" cy=\"23\" fill=\"#FFF\" r=\"22\"/\u003e\n      \u003cpath d=\"M33.76 34.26c2.75-2.56 4.49-6.37 4.49-11.26 0-.89-.08-1.84-.29-3H24.01v5.99h8.03c-.4 2.02-1.5 3.56-3.07 4.56v.75l3.91 2.97h.88z\" fill=\"#4285F4\"/\u003e\n      \u003cpath d=\"M15.58 25.77A8.845 8.845 0 0 0 24 31.86c1.92 0 3.62-.46 4.97-1.31l4.79 3.71C31.14 36.7 27.65 38 24 38c-5.93 0-11.01-3.4-13.45-8.36l.17-1.01 4.06-2.85h.8z\" fill=\"#34A853\"/\u003e\n      \u003cpath d=\"M15.59 20.21a8.864 8.864 0 0 0 0 5.58l-5.03 3.86c-.98-2-1.53-4.25-1.53-6.64 0-2.39.55-4.64 1.53-6.64l1-.22 3.81 2.98.22 1.08z\" fill=\"#FBBC05\"/\u003e\n      \u003cpath d=\"M24 14.14c2.11 0 4.02.75 5.52 1.98l4.36-4.36C31.22 9.43 27.81 8 24 8c-5.93 0-11.01 3.4-13.45 8.36l5.03 3.85A8.86 8.86 0 0 1 24 14.14z\" fill=\"#EA4335\"/\u003e\n    \u003c/svg\u003e\n    \u003cdiv class=\"gradient-container\"\u003e\u003cdiv class=\"gradient\"\u003e\u003c/div\u003e\u003c/div\u003e\n  \u003c/div\u003e\n  \u003cdiv class=\"carousel\"\u003e\n    \u003ca class=\"chip\" href=\"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEQyjieT7QBfGVzT7qJoQUo4OkFp7moDV8O_LnjHk61vOqVcqYNeSUaeMngo5PUJiq7if2_MrswrGBS_yVSPV4jhASFyYBlgezOSAlRqcVVzHxgi9TeatAifc1luTHISbxWltppHOncyMPxOTFs2iKaJEYbRwS7Idn60T-oqIB8295mS19ZG7rjNNBWGILDfVjy_8x2xAByeDJeTM2YTBbrjKjlFA8Doo0FVqU_88tVWwoagXfXSeXCgqIMHZXyUJsCQznijgXnvNsB0GnMxWAQs1BLwZHqZe4t96bPVhsxK7aw_dWK0eFFXPHhaLKMBUyAy47yDoDhuQ1ZQQY=\"\u003e시각장애인 취업 지원 프로그램\u003c/a\u003e\n    \u003ca class=\"chip\" href=\"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFOnmmgGE8c3DAK1sdYqE74NACN6HDDw2pS8shjinmnVQCWFsiwnL8XySQMkN3iuCItObxmx9liviy6mu5ot5qo5b4f5QgP2YFYIUB1fZlKHKQHXPGSB-WY-tDoeiiRKgYk4VFs2b55oErSszj0XmcGMqWMOAPSGrg_euqVPrZpJ_BMbTlV_fMlG6GSrDOsDKA1OYb4b8q2mAy79lg0pn_xGRDvgfePrMF4Mhet40Da-VfQg69DP5FFsCLCdYe4xiWBudQ6syFonCNXWnIh9IZtpeJ0H7qjlw==\"\u003e시각장애인 직업 종류\u003c/a\u003e\n  \u003c/div\u003e\n\u003c/div\u003e\n"
+        },
+        "groundingChunks": [
+          {
+            "web": {
+              "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH2O__TyIOc2rK6kObnyugt3ZHUJSdXSnasHHNI_iKfCNJ6I-F5Z692bum5cMeRqp3G3yPoeL9la0NZYOlC_iNxfOOP_Fedc__M48TPUEdpQvSpWISApdflbREyOhFPjncvqlslqKS6WuQPvesM3-aT2CA3ocQ77eozqyV11je54Mnqit4NeJlbv13PFoMSsrSg74vnUcvd96MiJkVh-g==",
+              "title": "orcam.com"
+            }
+          },
+          {
+            "web": {
+              "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE9_w1zCf9veVPZiVGk86DJbFMYpZ6MDMvOHaEB1hHjHzOKrP_M0YPBTZdEYdOcateOZwdWhmG9D2rw7Yz2wtJwl-JLROYGSWH0nElyJqolcK0U60rQrQVtE_-VhvTdgHCZSvmgnpnR1jHmaAFTUgNTJUKTWIOG8lN7Zp9D",
+              "title": "namu.wiki"
+            }
+          },
+          {
+            "web": {
+              "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGQZEGz6ZqBL-VkhuU-s1vypIpHJKnKCLrBvbk_eVxuoyA-medPpCQd_YsnfD5-AEzHgzak0ZzTdKKsmq72t3Jnn1dYe5NG1crnKgBl_WVwIMQiRT1HPWANr-FZlZr5M5plY9dWVSwQ4dLK7YrqJQCoI_Js9h2XrQ==",
+              "title": "ablenews.co.kr"
+            }
+          },
+          {
+            "web": {
+              "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGSrXBTOtExYGwLPVG91BTKIzUMjZ-NgbEZkIJwjP3Ns2HHIjTIh_CTyb5J8cccH3judt8hVHVbk8nrsjr1Oufqgs-I2CDcZ0kfk9oO5UkW6YkiJGIy-Xu_B0HwkSUxWVW9CCTRWlSQurNEQ2X7YQzUg_zAryFJsJa9a4TVi_6pZkzsCjPvpGXZftX6X6X-m4QKu8JIVL1M-qk=",
+              "title": "reddit.com"
+            }
+          },
+          {
+            "web": {
+              "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHFZKrAaOUmPKahJ-09uC58zJhPBrtLitmRrzp0AVjvLFFy5DGvdnPMvhAPxi59dx6Xq14Y7Y-L45LHpmxD9tCPtseADDt6MAsLaDT6qkJzY33xXWasQi60PKubYQY3aQnbCxkXLXQ=",
+              "title": "youtube.com"
+            }
+          },
+          {
+            "web": {
+              "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEU_R57-CVWnaYu37x8RU5mPGFlEKiTgaMh--7PBhMzU-5UYHtVniehb2SumJCQtSeTqe3zcvnZ8XX4dw9fIBAiFpI2blqUVXk-mlpX2Lsr06bcHPDPSTQ_CDaBThZRA1YjWuvDWb6FSw==",
+              "title": "kbuwel.or.kr"
+            }
+          },
+          {
+            "web": {
+              "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGjtVwEmfeTdJOw-QOQ10tgfXDkuzvY2Xg67S2j9uhI4kSxw1aQpVejrTlTxlke2ruNtw3acVDzdssEwtdc4eJBRYFgGHOgI99gtAldZJY9xpjScy6Oc8gdG7npQUBhdacL7LMh-7hSVsA31g==",
+              "title": "gbw.or.kr"
+            }
+          },
+          {
+            "web": {
+              "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGsi9mHjJ40kaAFbsu_xwbklZJx5gF2m5y6mmPCWLFXq8uC4r2qnFX3o-R87ZyZRtMXrqqUgxcw03TLpanIvK7bPlG6xJP5lP9hCtY2P4EqUIWbfC6q",
+              "title": "job4blind.com"
+            }
+          },
+          {
+            "web": {
+              "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHvp4LrOh-b0oNda6-YBcnLRIZY6aiDjRyuRAAeFl0S8s_AWSX9tRjywmNqlAOqEojDuquyPgCxGsAaXqCjAcGimFmarwCrhgVZWAjNOw9jrB0LUEGG-pnfRkJz2C_Hm8iKAVpF26DY2ymk51ys1TxpgbZyKjl78FMyow==",
+              "title": "kead.or.kr"
+            }
+          }
+        ],
+        "groundingSupports": [
+          {
+            "segment": {
+              "endIndex": 104,
+              "text": "시각장애인을 위한 직업은 보조공학기기의 발달로 점차 다양해지고 있습니다."
+            },
+            "groundingChunkIndices": [
+              0
+            ]
+          },
+          {
+            "segment": {
+              "startIndex": 150,
+              "endIndex": 244,
+              "text": "*   **안마사**: 전통적으로 시각장애인에게 가장 잘 알려진 직업입니다."
+            },
+            "groundingChunkIndices": [
+              1
+            ]
+          },
+          {
+            "segment": {
+              "startIndex": 245,
+              "endIndex": 414,
+              "text": "*   **사무직**: 화면 낭독 프로그램 등 보조공학 기술 덕분에 사무행정, 정보관리 분야로 진출하는 시각장애인이 늘고 있습니다."
+            },
+            "groundingChunkIndices": [
+              1,
+              2
+            ]
+          },
+          {
+            "segment": {
+              "startIndex": 415,
+              "endIndex": 522,
+              "text": "*   **상담사**: 전화 상담원, 텔레마케터, 고객상담원 등으로 활동할 수 있습니다."
+            },
+            "groundingChunkIndices": [
+              3,
+              2
+            ]
+          },
+          {
+            "segment": {
+              "startIndex": 523,
+              "endIndex": 611,
+              "text": "*   **교사/강사**: 교육 분야에서 활동하는 시각장애인도 있습니다."
+            },
+            "groundingChunkIndices": [
+              1,
+              4
+            ]
+          },
+          {
+            "segment": {
+              "startIndex": 612,
+              "endIndex": 707,
+              "text": "*   **예술 분야**: 성우, 가수, 합창단 등으로 활동하는 경우도 있습니다."
+            },
+            "groundingChunkIndices": [
+              3,
+              4
+            ]
+          },
+          {
+            "segment": {
+              "startIndex": 709,
+              "endIndex": 930,
+              "text": "이 외에도 보조 장비를 활용하여 컴퓨터 화면이나 종이 텍스트 읽기, 물체 식별, 계산, 정보 기록, 부품 조립 및 품질 검사, 전화 상담 등의 업무를 수행할 수 있습니다."
+            },
+            "groundingChunkIndices": [
+              0
+            ]
+          },
+          {
+            "segment": {
+              "startIndex": 1022,
+              "endIndex": 1052,
+              "text": "한국시각장애인연합회"
+            },
+            "groundingChunkIndices": [
+              5
+            ]
+          },
+          {
+            "segment": {
+              "startIndex": 1053,
+              "endIndex": 1090,
+              "text": "나 경기도시각장애인복지관"
+            },
+            "groundingChunkIndices": [
+              6
+            ]
+          },
+          {
+            "segment": {
+              "startIndex": 1090,
+              "endIndex": 1140,
+              "text": ", 종로구시각장애인취업역량강화센터"
+            },
+            "groundingChunkIndices": [
+              7
+            ]
+          },
+          {
+            "segment": {
+              "startIndex": 1239,
+              "endIndex": 1430,
+              "text": "한국장애인고용공단에서는 '장애인 취업성공패키지'를 통해 취업 상담, 직업 평가, 훈련, 취업 알선 등 통합적인 취업 지원을 받을 수 있습니다."
+            },
+            "groundingChunkIndices": [
+              8
+            ]
+          }
+        ],
+        "webSearchQueries": [
+          "시각장애인 직업 종류",
+          "시각장애인 취업 지원 프로그램"
+        ]
+      }
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 2681,
+    "candidatesTokenCount": 396,
+    "totalTokenCount": 5788,
+    "cachedContentTokenCount": 892,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2681
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 892
+      }
+    ],
+    "toolUsePromptTokenCount": 2711,
+    "toolUsePromptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2711
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-2.5-flash",
+  "responseId": "iicuapiuB7_KrfcPrNfRsQY"
+}

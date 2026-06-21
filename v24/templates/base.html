@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V24 장애인 전용 AI 챗봇 - 모바일 화면 디자인</title>
+    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom Presentation Page Layout */
+        body {
+            background-color: var(--bg-white);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: auto;
+        }
+
+        /* Main Header White Colors & Typography overrides */
+        .header,
+        .header .logo-container,
+        .header .gov-24,
+        .header .service-names,
+        .header .service-sub,
+        .header .service-main,
+        .header-badge,
+        .header-badge i,
+        .avatar i,
+        .header-nav a,
+        .header-nav a i {
+            color: #FFFFFF !important;
+            background: none !important;
+            -webkit-text-fill-color: #FFFFFF !important;
+            -webkit-background-clip: initial !important;
+            background-clip: initial !important;
+        }
+
+        .header .service-sub {
+            font-size: 16px !important;
+            font-weight: 700;
+        }
+
+        /* Large text gradient styles */
+        .grad-text-brand {
+            background: var(--grad-brand);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        /* Presentation Wrapper */
+        .presentation-container {
+            padding: 40px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 32px;
+            width: 100%;
+            background-color: var(--bg-white);
+        }
+
+        .presentation-header-text {
+            text-align: center;
+            max-width: 800px;
+            margin-bottom: 12px;
+        }
+
+        .presentation-header-text h1 {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            background: var(--grad-brand);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .presentation-header-text p {
+            font-size: 15px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        /* 4 Screens Horizontal Grid */
+        .screens-grid {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            flex-wrap: wrap;
+            width: 100%;
+            max-width: 1650px;
+            padding: 10px;
+        }
+
+        .screen-column {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .screen-badge {
+            background: var(--bg-surface);
+            border: 1.5px solid var(--border);
+            color: var(--brand-primary);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 800;
+            box-shadow: 0 4px 10px rgba(30, 139, 235, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Government 24 Typography Style */
+        .gov-24 {
+            font-family: 'Pretendard', -apple-system, sans-serif;
+            font-weight: 900;
+            font-style: italic;
+            color: #FFFFFF;
+            font-size: 24px;
+            letter-spacing: -1.5px;
+            line-height: 1;
+            display: inline-block;
+            vertical-align: middle;
+            margin-left: 2px;
+        }
+
+        /* Mobile Device Mockup (Border removed, soft shadow, radius halved) */
+        .mobile-device {
+            width: 375px;
+            height: 812px;
+            background-color: var(--bg-white);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .mobile-device:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Status Bar Simulator */
+        .status-bar {
+            height: 36px;
+            background-color: var(--bg-white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 24px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-primary);
+            z-index: 10;
+            flex-shrink: 0;
+        }
+
+        .status-bar .status-right {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        /* Mobile App Header */
+        .mobile-app-header {
+            height: 60px;
+            background: var(--grad-brand);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .mobile-app-header.bg-white-header {
+            background-color: var(--bg-white);
+            border-bottom: 1px solid var(--border);
+            color: var(--text-primary);
+        }
+
+        .mobile-header-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mobile-header-logo-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mobile-header-logo-row {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .mobile-header-sub {
+            font-size: 9px;
+            opacity: 0.85;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+        }
+
+        .mobile-header-title {
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--text-primary);
+        }
+
+        .mobile-header-subtitle {
+            font-size: 10px;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        /* Mobile Content Scrollable Area */
+        .mobile-content {
+            flex: 1;
+            overflow-y: auto;
+            background-color: var(--bg-white);
+            padding: 20px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            position: relative;
+        }
+
+        /* Hide scrollbars */
+        .mobile-content::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Floating or fixed Chat Input Bar */
+        .mobile-input-bar {
+            padding: 12px 16px;
+            background-color: var(--bg-white);
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .mobile-input-box {
+            flex: 1;
+            background-color: var(--bg-surface);
+            border: 1.5px solid var(--border);
+            border-radius: 24px;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 46px;
+            transition: border-color 0.2s;
+        }
+
+        .mobile-input-box:focus-within {
+            border-color: var(--brand-primary);
+        }
+
+        .mobile-input-placeholder {
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .mobile-input-icon {
+            font-size: 18px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .mobile-input-icon:hover {
+            opacity: 0.8;
+        }
+
+        /* Bottom Navigation Tab Bar */
+        .mobile-tab-bar {
+            height: 60px;
+            background-color: var(--bg-white);
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .mobile-tab-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 50%;
+        }
+
+        .mobile-tab-item.active {
+            color: var(--brand-primary);
+        }
+
+        .mobile-tab-item i {
+            font-size: 18px;
+            transition: transform 0.2s;
+        }
+
+        .mobile-tab-item:hover i {
+            transform: scale(1.1);
+        }
+
+        /* Screen 1: Trending Keywords */
+        .section-subtitle-wrap {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .keywords-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 0 -16px;
+            padding: 2px 16px;
+        }
+
+        .keywords-scroll-row {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .keywords-scroll-row::-webkit-scrollbar {
+            display: none;
+        }
+
+        .keyword-pill {
+            padding: 10px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+            border: 1.5px solid var(--border);
+            background-color: var(--bg-surface);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .keyword-pill:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .keyword-pill.job-pill {
+            color: var(--brand-primary);
+            border-color: rgba(30, 139, 235, 0.2);
+        }
+
+        .keyword-pill.job-pill:hover {
+            background-color: var(--bg-section);
+            border-color: var(--brand-primary);
+        }
+
+        .keyword-pill.welfare-pill {
+            color: var(--brand-secondary);
+            border-color: rgba(53, 209, 191, 0.2);
+        }
+
+        .keyword-pill.welfare-pill:hover {
+            background-color: #E6FBF9;
+            border-color: var(--brand-secondary);
+        }
+
+        .keyword-pill.education-pill {
+            color: var(--accent-purple);
+            border-color: rgba(129, 132, 251, 0.2);
+        }
+
+        .keyword-pill.education-pill:hover {
+            background-color: #F0F0FF;
+            border-color: var(--accent-purple);
+        }
+
+        .keyword-pill.input-pill {
+            color: var(--text-secondary);
+            background-color: var(--bg-section);
+            border-color: var(--border);
+        }
+
+        /* Screen 2: Chat Bubbles */
+        .chat-scroll-view {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .chat-bubble-user {
+            align-self: flex-end;
+            background: var(--grad-brand);
+            color: #FFFFFF;
+            padding: 12px 16px;
+            border-radius: 18px 18px 2px 18px;
+            max-width: 85%;
+            font-size: 14px;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(30, 139, 235, 0.15);
+            line-height: 1.4;
+        }
+
+        .chat-bubble-ai-container {
+            align-self: flex-start;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-width: 90%;
+        }
+
+        .chat-ai-profile-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .chat-ai-avatar {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chat-bubble-ai-card {
+            background-color: var(--bg-surface);
+            border: 1.5px solid var(--border);
+            color: var(--text-primary);
+            padding: 14px 16px;
+            border-radius: 2px 18px 18px 18px;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+        }
+
+        /* Link card attachment */
+        .chat-attachment-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        .attachment-link-card {
+            background-color: var(--bg-white);
+            border: 1.5px solid var(--border);
+            border-radius: 14px;
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transition: all 0.2s;
+        }
+
+        .attachment-link-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--brand-primary);
+        }
+
+        .link-card-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .link-card-icon-wrapper {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background-color: var(--bg-surface);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .link-card-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .link-card-name {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .link-card-domain {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .link-card-action-btn {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 8px 12px;
+            color: var(--brand-primary);
+            font-size: 12px;
+            font-weight: 800;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .link-card-action-btn:hover {
+            background-color: var(--bg-section);
+        }
+
+        /* Fast replies chips */
+        .chips-scroll-row {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 4px 0;
+            margin-top: 4px;
+        }
+
+        .chips-scroll-row::-webkit-scrollbar {
+            display: none;
+        }
+
+        .suggestion-chip {
+            padding: 8px 14px;
+            background-color: var(--bg-white);
+            border: 1.5px solid var(--brand-primary);
+            color: var(--brand-primary);
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 800;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .suggestion-chip:hover {
+            background-color: var(--bg-section);
+            transform: scale(1.02);
+        }
+
+        /* Screen 3: Settings Question flow */
+        .progress-stepper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            padding-bottom: 6px;
+            border-bottom: 1.5px dashed var(--border);
+        }
+
+        .stepper-nodes {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 280px;
+            position: relative;
+        }
+
+        .stepper-nodes::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: var(--border);
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+
+        .stepper-node {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background-color: var(--bg-white);
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--text-muted);
+            position: relative;
+            z-index: 2;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .stepper-node.active {
+            border-color: var(--brand-primary);
+            background-color: var(--brand-primary);
+            color: var(--bg-white);
+            box-shadow: 0 0 0 4px rgba(30, 139, 235, 0.15);
+        }
+
+        .stepper-node.done {
+            border-color: var(--brand-secondary);
+            background-color: var(--brand-secondary);
+            color: var(--bg-white);
+        }
+
+        .stepper-label {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--text-secondary);
+        }
+
+        .survey-question-header {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .survey-title {
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--text-primary);
+            line-height: 1.4;
+        }
+
+        .survey-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .survey-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .survey-option-item {
+            width: 100%;
+            min-height: 56px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border);
+            background-color: var(--bg-white);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .survey-option-item:hover {
+            border-color: var(--brand-primary);
+            background-color: var(--bg-surface);
+        }
+
+        .survey-option-item.selected {
+            border-color: var(--brand-primary);
+            background-color: var(--bg-section);
+            box-shadow: 0 4px 12px rgba(30, 139, 235, 0.08);
+        }
+
+        .survey-option-text {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-align: left;
+            line-height: 1.4;
+        }
+
+        .survey-option-item.selected .survey-option-text {
+            color: var(--brand-primary);
+        }
+
+        /* Screen 3 bottom navigation */
+        .survey-navigation {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: auto;
+        }
+
+        .survey-nav-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .survey-btn {
+            flex: 1;
+            height: 48px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 800;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .survey-btn-prev {
+            background-color: var(--bg-surface);
+            border: 1.5px solid var(--border);
+            color: var(--text-muted);
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .survey-btn-prev.active-btn {
+            background-color: var(--bg-surface);
+            border-color: var(--border);
+            color: var(--text-primary);
+            cursor: pointer;
+            opacity: 1;
+        }
+
+        .survey-btn-prev.active-btn:hover {
+            background-color: var(--bg-section);
+        }
+
+        .survey-btn-next {
+            background: var(--grad-brand);
+            color: #FFFFFF;
+            box-shadow: 0 4px 10px rgba(30, 139, 235, 0.15);
+        }
+
+        .survey-btn-next:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(30, 139, 235, 0.2);
+        }
+
+        .survey-skip-link {
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 700;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        /* Screen 4: Completion and applied configurations */
+        .done-header {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .done-badge-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background-color: var(--bg-section);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 4px 12px rgba(30, 139, 235, 0.1);
+        }
+
+        .done-title {
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--text-primary);
+        }
+
+        .done-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .applied-summary-box {
+            background-color: var(--bg-surface);
+            border: 1.5px solid var(--border);
+            border-radius: 16px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.01);
+        }
+
+        .summary-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .summary-row i {
+            font-size: 15px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .summary-note {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-align: center;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        /* Micro Preview Simulator */
+        .micro-preview-panel {
+            border: 1.5px dashed var(--brand-primary);
+            border-radius: 16px;
+            background-color: var(--bg-surface);
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .micro-preview-tag {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--grad-brand);
+            color: #FFFFFF;
+            font-size: 9px;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-bottom-left-radius: 8px;
+        }
+
+        .micro-preview-title {
+            font-size: 10px;
+            font-weight: 800;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .micro-preview-bubble {
+            background-color: var(--bg-white);
+            border: 1px solid var(--border);
+            padding: 10px 12px;
+            border-radius: 12px;
+            font-size: 18px; /* Accessible Large Text */
+            font-weight: 900; /* Accessible Strong Weight */
+            color: var(--text-primary);
+            line-height: 1.4;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+        }
+
+        .micro-preview-input {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .micro-microphone-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--grad-brand);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            box-shadow: 0 2px 6px rgba(30, 139, 235, 0.2);
+        }
+
+        .micro-text-input {
+            flex: 1;
+            height: 34px;
+            border: 1.5px solid var(--border);
+            border-radius: 17px;
+            background-color: var(--bg-white);
+            padding: 0 12px;
+            display: flex;
+            align-items: center;
+            font-size: 10px;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        /* Screen 4 Bottom buttons */
+        .done-action-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: auto;
+        }
+
+        .done-submit-btn {
+            width: 100%;
+            height: 52px;
+            border-radius: 12px;
+            border: none;
+            background: var(--grad-brand);
+            color: #FFFFFF;
+            font-size: 15px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            box-shadow: 0 8px 16px rgba(30, 139, 235, 0.15);
+            transition: all 0.2s;
+        }
+
+        .done-submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(30, 139, 235, 0.25);
+        }
+
+        .done-reconfigure-btn {
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 700;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        /* Highlight animations */
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.08);
+                opacity: 0.85;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Main Navigation Header styled like base.html -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo-container">
+                <img src="logo.png" alt="V24 Logo" style="height: 32px; vertical-align: middle;">
+                <span class="gov-24">24</span>
+                <div class="service-names" style="margin-left: 12px; border-left: 1px solid rgba(255,255,255,0.3); padding-left: 12px;">
+                    <span class="service-sub">장애인 전용 AI 복지 도우미</span>
+                    <span class="service-main">V24 챗봇 화면 설계</span>
+                </div>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="header-badge"><i class="fa-solid fa-mobile-screen-button"></i> 375×812px 모바일 최적화</div>
+            <div class="avatar"><i class="fa-solid fa-universal-access"></i></div>
+        </div>
+    </header>
+
+    <!-- Presentation Dashboard Wrapper -->
+    <div class="presentation-container">
+        
+        <div class="presentation-header-text">
+            <h1>V24 장애인 맞춤 정보 공유 챗봇</h1>
+            <p>
+                본 디자인은 사용자의 장애 유형과 요구 사항에 맞추어 레이아웃이 지능적으로 변환되는 모바일 화면 기획안입니다.<br>
+                접근성 최적화를 위해 주요 터치 영역은 48px 이상으로 보장하며, 폰트 규격 및 고대비 그라데이션 아이콘을 활용하여 가독성을 높였습니다.
+            </p>
+        </div>
+
+        <!-- 4 Screens Grid -->
+        <div class="screens-grid">
+
+            <!-- ================= SCREEN 1 ================= -->
+            <div class="screen-column">
+                <div class="screen-badge">
+                    <i class="fa-solid fa-circle-info icon-grad-brand"></i>
+                    <span>SCREEN 1 — 채팅 인트로</span>
+                </div>
+                
+                <div class="mobile-device" id="device-screen-1">
+                    <!-- Status Bar -->
+                    <div class="status-bar">
+                        <div class="status-left">14:24</div>
+                        <div class="status-right">
+                            <i class="fa-solid fa-signal icon-grad-brand"></i>
+                            <i class="fa-solid fa-wifi icon-grad-brand"></i>
+                            <i class="fa-solid fa-battery-full icon-grad-brand"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- App Header -->
+                    <div class="mobile-app-header">
+                        <div class="mobile-header-left">
+                            <img src="logo.png" alt="V24" style="height: 24px; vertical-align: middle;">
+                            <span class="gov-24" style="font-size: 20px; letter-spacing: -1px; margin-left: 1px;">24</span>
+                            <div class="mobile-header-logo-container" style="margin-left: 6px; border-left: 1px solid rgba(255,255,255,0.3); padding-left: 6px;">
+                                <span class="mobile-header-sub">장애인 전용 AI 복지 도우미</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Content Area -->
+                    <div class="mobile-content">
+                        <!-- Greetings -->
+                        <div style="margin-top: 6px; display: flex; flex-direction: column; gap: 4px;">
+                            <div style="font-size: 24px; font-weight: 900; color: var(--text-primary);">
+                                안녕하세요 👋
+                            </div>
+                            <div style="font-size: 14px; color: var(--text-secondary); font-weight: 600; line-height: 1.45;">
+                                궁금한 복지·취업·교육 정보를 바로 찾아드려요
+                            </div>
+                        </div>
+
+                        <!-- Real-time Keywords Section -->
+                        <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 6px;">
+                            <div class="section-subtitle-wrap">
+                                <i class="fa-solid fa-fire icon-grad-pink-purple"></i>
+                                <span>지금 많이 찾고 있어요</span>
+                            </div>
+                            
+                            <div class="keywords-wrapper">
+                                <!-- Row 1: Job -->
+                                <div class="keywords-scroll-row">
+                                    <div class="keyword-pill job-pill" onclick="simulateSearch('장애인 채용공고')">
+                                        <i class="fa-solid fa-briefcase icon-grad-blue"></i>
+                                        <span>장애인 채용공고</span>
+                                    </div>
+                                    <div class="keyword-pill job-pill" onclick="simulateSearch('재택근무 가능')">
+                                        <span>재택근무 가능</span>
+                                    </div>
+                                    <div class="keyword-pill job-pill" onclick="simulateSearch('데이터라벨링')">
+                                        <span>데이터라벨링</span>
+                                    </div>
+                                </div>
+                                
+                                <!-- Row 2: Welfare -->
+                                <div class="keywords-scroll-row">
+                                    <div class="keyword-pill welfare-pill" onclick="simulateSearch('장애인연금 신청')">
+                                        <i class="fa-solid fa-heart icon-grad-brand"></i>
+                                        <span>장애인연금 신청</span>
+                                    </div>
+                                    <div class="keyword-pill welfare-pill" onclick="simulateSearch('장애인 활동지원서비스 신청 방법 알려줘')">
+                                        <span>활동지원서비스</span>
+                                    </div>
+                                    <div class="keyword-pill welfare-pill" onclick="simulateSearch('교통카드 할인')">
+                                        <span>교통카드 할인</span>
+                                    </div>
+                                </div>
+                                
+                                <!-- Row 3: Education & Search -->
+                                <div class="keywords-scroll-row">
+                                    <div class="keyword-pill education-pill" onclick="simulateSearch('내일배움카드')">
+                                        <i class="fa-solid fa-graduation-cap icon-grad-purple"></i>
+                                        <span>내일배움카드</span>
+                                    </div>
+                                    <div class="keyword-pill education-pill" onclick="simulateSearch('무료 직업훈련')">
+                                        <span>무료 직업훈련</span>
+                                    </div>
+                                    <div class="keyword-pill education-pill" onclick="simulateSearch('온라인 교육')">
+                                        <span>온라인 교육</span>
+                                    </div>
+                                    <div class="keyword-pill input-pill">
+                                        <i class="fa-solid fa-magnifying-glass icon-grad-yellow"></i>
+                                        <span>직접 입력</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Chat Input Area -->
+                    <div class="mobile-input-bar">
+                        <i class="fa-solid fa-microphone icon-grad-brand mobile-input-icon" style="font-size: 20px;"></i>
+                        <div class="mobile-input-box">
+                            <span class="mobile-input-placeholder">복지, 취업, 교육 무엇이든 물어보세요</span>
+                            <i class="fa-solid fa-paper-plane icon-grad-brand mobile-input-icon" onclick="simulateSearch('활동지원서비스')"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- Tab Bar -->
+                    <div class="mobile-tab-bar">
+                        <a class="mobile-tab-item active">
+                            <i class="fa-solid fa-comment icon-grad-brand"></i>
+                            <span>채팅</span>
+                        </a>
+                        <a class="mobile-tab-item" style="opacity: 0.55;" onclick="focusDevice(3)">
+                            <i class="fa-solid fa-gear icon-grad-purple"></i>
+                            <span>세팅</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= SCREEN 2 ================= -->
+            <div class="screen-column">
+                <div class="screen-badge">
+                    <i class="fa-solid fa-comments icon-grad-brand"></i>
+                    <span>SCREEN 2 — 채팅 진행 중</span>
+                </div>
+                
+                <div class="mobile-device" id="device-screen-2">
+                    <!-- Status Bar -->
+                    <div class="status-bar">
+                        <div class="status-left">14:25</div>
+                        <div class="status-right">
+                            <i class="fa-solid fa-signal icon-grad-brand"></i>
+                            <i class="fa-solid fa-wifi icon-grad-brand"></i>
+                            <i class="fa-solid fa-battery-full icon-grad-brand"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- App Header -->
+                    <div class="mobile-app-header">
+                        <div class="mobile-header-left">
+                            <img src="logo.png" alt="V24" style="height: 20px; vertical-align: middle;">
+                            <span class="gov-24" style="font-size: 16px; letter-spacing: -1px; margin-left: 1px;">24</span>
+                            <div class="mobile-header-logo-container" style="margin-left: 4px; border-left: 1px solid rgba(255,255,255,0.3); padding-left: 4px;">
+                                <span class="mobile-header-sub" style="font-size: 8px;">장애인 전용 AI 복지 도우미</span>
+                            </div>
+                        </div>
+                        <div onclick="resetChatScreen()">
+                            <i class="fa-solid fa-rotate-right icon-grad-yellow-brand" style="font-size: 18px; cursor: pointer; color: white;"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- Content Area -->
+                    <div class="mobile-content" style="padding-bottom: 74px;" id="chat-content-area">
+                        <div class="chat-scroll-view">
+                            <!-- User message bubble -->
+                            <div class="chat-bubble-user">
+                                장애인 활동지원서비스 신청 방법 알려줘
+                            </div>
+                            
+                            <!-- AI response bubble -->
+                            <div class="chat-bubble-ai-container">
+                                <div class="chat-ai-profile-row">
+                                    <div class="chat-ai-avatar">
+                                        <i class="fa-solid fa-robot icon-grad-brand" style="font-size: 13px;"></i>
+                                    </div>
+                                    <span>V24 AI 도우미</span>
+                                    <i class="fa-solid fa-volume-high icon-grad-purple" style="font-size: 13px; margin-left: 2px; cursor: pointer;"></i>
+                                </div>
+                                <div class="chat-bubble-ai-card">
+                                    <p>장애인 활동지원서비스는 만 6세 이상 등록 장애인이 신청 가능해요. 🙂</p>
+                                    <p style="font-weight: 800; display: flex; align-items: center; gap: 4px;">
+                                        <i class="fa-regular fa-clipboard icon-grad-brand"></i>
+                                        <span>📋 신청 방법</span>
+                                    </p>
+                                    <p style="font-size: 13px; padding-left: 10px; border-left: 2.5px solid var(--brand-primary); margin-left: 2px;">
+                                        1. 주민센터 방문 or 복지로 온라인 신청<br>
+                                        2. 서비스 지원 종합조사 실시<br>
+                                        3. 수급자격 결정 후 급여 시작
+                                    </p>
+                                    <p>아래 링크에서 바로 신청할 수 있어요!</p>
+                                </div>
+                                
+                                <!-- Link attachments -->
+                                <div class="chat-attachment-cards">
+                                    <div class="attachment-link-card">
+                                        <div class="link-card-meta">
+                                            <div class="link-card-icon-wrapper">
+                                                <i class="fa-solid fa-building-columns icon-grad-brand" style="font-size: 15px;"></i>
+                                            </div>
+                                            <div class="link-card-info">
+                                                <span class="link-card-name">복지로 온라인 신청</span>
+                                                <span class="link-card-domain">www.bokjiro.go.kr</span>
+                                            </div>
+                                        </div>
+                                        <a href="https://www.bokjiro.go.kr" target="_blank" class="link-card-action-btn">
+                                            <span>활동지원서비스 바로 신청</span>
+                                            <i class="fa-solid fa-arrow-right icon-grad-brand" style="font-size: 11px;"></i>
+                                        </a>
+                                    </div>
+                                    
+                                    <div class="attachment-link-card">
+                                        <div class="link-card-meta">
+                                            <div class="link-card-icon-wrapper">
+                                                <i class="fa-solid fa-landmark icon-grad-purple" style="font-size: 15px;"></i>
+                                            </div>
+                                            <div class="link-card-info">
+                                                <span class="link-card-name">정부24 민원 안내</span>
+                                                <span class="link-card-domain">www.gov.kr</span>
+                                            </div>
+                                        </div>
+                                        <a href="https://www.gov.kr" target="_blank" class="link-card-action-btn">
+                                            <span>신청 서류 확인하기</span>
+                                            <i class="fa-solid fa-arrow-right icon-grad-purple" style="font-size: 11px;"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- AI Follow-up suggestions -->
+                            <div style="margin-top: 4px; padding-left: 34px;">
+                                <div style="font-size: 12px; color: var(--text-secondary); font-weight: 800; margin-bottom: 6px;">
+                                    혹시 다른 것도 궁금하신가요?
+                                </div>
+                                <div class="chips-scroll-row">
+                                    <div class="suggestion-chip" onclick="simulateSearch('활동지원 급여 금액은?')">활동지원 급여 금액은?</div>
+                                    <div class="suggestion-chip" onclick="simulateSearch('신청 서류는 무엇인가요?')">신청 서류는 무엇인가요?</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Chat Input Area (Fixed position simulation) -->
+                    <div class="mobile-input-bar" style="position: absolute; bottom: 60px; left: 0; right: 0; z-index: 5;">
+                        <i class="fa-solid fa-microphone icon-grad-brand mobile-input-icon" style="font-size: 20px;"></i>
+                        <div class="mobile-input-box">
+                            <span class="mobile-input-placeholder">추가로 궁금한 점을 입력하세요</span>
+                            <i class="fa-solid fa-paper-plane icon-grad-brand mobile-input-icon"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- Tab Bar -->
+                    <div class="mobile-tab-bar">
+                        <a class="mobile-tab-item active">
+                            <i class="fa-solid fa-comment icon-grad-brand"></i>
+                            <span>채팅</span>
+                        </a>
+                        <a class="mobile-tab-item" style="opacity: 0.55;" onclick="focusDevice(3)">
+                            <i class="fa-solid fa-gear icon-grad-purple"></i>
+                            <span>세팅</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= SCREEN 3 ================= -->
+            <div class="screen-column">
+                <div class="screen-badge">
+                    <i class="fa-solid fa-sliders icon-grad-brand"></i>
+                    <span>SCREEN 3 — 접근성 세팅 질문</span>
+                </div>
+                
+                <div class="mobile-device" id="device-screen-3">
+                    <!-- Status Bar -->
+                    <div class="status-bar">
+                        <div class="status-left">14:26</div>
+                        <div class="status-right">
+                            <i class="fa-solid fa-signal icon-grad-brand"></i>
+                            <i class="fa-solid fa-wifi icon-grad-brand"></i>
+                            <i class="fa-solid fa-battery-full icon-grad-brand"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- App Header -->
+                    <div class="mobile-app-header bg-white-header">
+                        <div class="mobile-header-left">
+                            <i class="fa-solid fa-sliders icon-grad-brand" style="font-size: 18px;"></i>
+                            <div style="display: flex; flex-direction: column;">
+                                <span class="mobile-header-title">나에게 맞는 화면 설정</span>
+                                <span class="mobile-header-subtitle">3~5개 질문으로 맞춤 설정해드려요</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Content Area -->
+                    <div class="mobile-content" id="survey-content-area">
+                        <!-- Dynamic content loaded via JS, default is Q1 -->
+                        <!-- Progress nodes -->
+                        <div class="progress-stepper">
+                            <div class="stepper-nodes">
+                                <div class="stepper-node active" onclick="goToSurveyStep(1)">1</div>
+                                <div class="stepper-node" onclick="goToSurveyStep(2)">2</div>
+                                <div class="stepper-node" onclick="goToSurveyStep(3)">3</div>
+                                <div class="stepper-node" onclick="goToSurveyStep(4)">4</div>
+                                <div class="stepper-node" onclick="goToSurveyStep(5)">5</div>
+                            </div>
+                            <div class="stepper-label" id="survey-step-label">Q1 단계 진행 중 (1 / 5)</div>
+                        </div>
+
+                        <!-- Question Header -->
+                        <div class="survey-question-header" id="survey-q-header">
+                            <span class="survey-title">Q1. 장애 대분류 선택</span>
+                            <span class="survey-desc">어떤 유형의 장애가 있으신가요? (1개 선택)</span>
+                        </div>
+
+                        <!-- Options List -->
+                        <div class="survey-options" id="survey-options-container">
+                            <div class="survey-option-item selected" onclick="selectSurveyOption(0)">
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <i class="fa-solid fa-circle-dot icon-grad-brand" style="font-size: 16px;"></i>
+                                    <span class="survey-option-text">① 외부 신체기능의 장애</span>
+                                </div>
+                                <i class="fa-solid fa-circle-check icon-grad-brand" style="font-size: 18px;"></i>
+                            </div>
+
+                            <div class="survey-option-item" onclick="selectSurveyOption(1)">
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <i class="fa-regular fa-circle icon-grad-blue" style="font-size: 16px; opacity: 0.4;"></i>
+                                    <span class="survey-option-text">② 내부기관의 장애</span>
+                                </div>
+                            </div>
+
+                            <div class="survey-option-item" onclick="selectSurveyOption(2)">
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <i class="fa-regular fa-circle icon-grad-blue" style="font-size: 16px; opacity: 0.4;"></i>
+                                    <span class="survey-option-text">③ 정신적 장애</span>
+                                </div>
+                            </div>
+
+                            <div class="survey-option-item" onclick="selectSurveyOption(3)">
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <i class="fa-regular fa-circle icon-grad-blue" style="font-size: 16px; opacity: 0.4;"></i>
+                                    <span class="survey-option-text">④ 해당 없음 / 잘 모르겠어요</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Survey Navigation -->
+                        <div class="survey-navigation">
+                            <div class="survey-nav-row">
+                                <div class="survey-btn survey-btn-prev" id="survey-prev-btn" onclick="prevSurveyStep()">
+                                    <i class="fa-solid fa-arrow-left icon-grad-blue" style="opacity: 0.4;"></i>
+                                    <span>이전</span>
+                                </div>
+                                <div class="survey-btn survey-btn-next" id="survey-next-btn" onclick="nextSurveyStep()">
+                                    <span>다음</span>
+                                    <i class="fa-solid fa-arrow-right" style="color: white;"></i>
+                                </div>
+                            </div>
+                            <span class="survey-skip-link" onclick="skipSurvey()">건너뛰기 (기본 설정으로 진행)</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Tab Bar -->
+                    <div class="mobile-tab-bar">
+                        <a class="mobile-tab-item" style="opacity: 0.55;" onclick="focusDevice(1)">
+                            <i class="fa-solid fa-comment icon-grad-brand"></i>
+                            <span>채팅</span>
+                        </a>
+                        <a class="mobile-tab-item active">
+                            <i class="fa-solid fa-gear icon-grad-purple"></i>
+                            <span>세팅</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= SCREEN 4 ================= -->
+            <div class="screen-column">
+                <div class="screen-badge">
+                    <i class="fa-solid fa-circle-check icon-grad-brand"></i>
+                    <span>SCREEN 4 — 접근성 세팅 완료</span>
+                </div>
+                
+                <div class="mobile-device" id="device-screen-4">
+                    <!-- Status Bar -->
+                    <div class="status-bar">
+                        <div class="status-left">14:28</div>
+                        <div class="status-right">
+                            <i class="fa-solid fa-signal icon-grad-brand"></i>
+                            <i class="fa-solid fa-wifi icon-grad-brand"></i>
+                            <i class="fa-solid fa-battery-full icon-grad-brand"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- App Header -->
+                    <div class="mobile-app-header bg-white-header">
+                        <div class="mobile-header-left">
+                            <i class="fa-solid fa-circle-check icon-grad-brand" style="font-size: 18px;"></i>
+                            <div style="display: flex; flex-direction: column;">
+                                <span class="mobile-header-title">접근성 설정 완료</span>
+                                <span class="mobile-header-subtitle">나에게 맞는 화면이 적용되었습니다</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Content Area -->
+                    <div class="mobile-content">
+                        <!-- Completion Splash -->
+                        <div class="done-header">
+                            <div class="done-badge-icon">
+                                <i class="fa-solid fa-circle-check icon-grad-brand" style="animation: pulse 2s infinite;"></i>
+                            </div>
+                            <span class="done-title">맞춤 설정 완료!</span>
+                            <p class="done-desc">
+                                원영님께 최적화된 화면으로<br>설정이 적용되었습니다.
+                            </p>
+                        </div>
+
+                        <!-- Configuration Card Summary -->
+                        <div class="applied-summary-box">
+                            <div class="summary-row">
+                                <i class="fa-solid fa-text-height icon-grad-blue"></i>
+                                <span>글자 크기 크게 (20px 이상)</span>
+                            </div>
+                            <div class="summary-row">
+                                <i class="fa-solid fa-eye icon-grad-brand"></i>
+                                <span>색상 대비 강하게</span>
+                            </div>
+                            <div class="summary-row">
+                                <i class="fa-solid fa-microphone icon-grad-purple"></i>
+                                <span>음성 입력(마이크) 상시 활성</span>
+                            </div>
+                            <div class="summary-row">
+                                <i class="fa-solid fa-volume-high icon-grad-pink-purple"></i>
+                                <span>TTS 자동 읽기 ON</span>
+                            </div>
+                            <div class="summary-row">
+                                <i class="fa-solid fa-heart-pulse icon-grad-yellow"></i>
+                                <span>쉬운 말 모드 ON</span>
+                            </div>
+                            <span class="summary-note">설정 변경은 언제든지 ⚙️ 세팅에서 가능해요</span>
+                        </div>
+
+                        <!-- Micro Preview Panel -->
+                        <div class="micro-preview-panel">
+                            <span class="micro-preview-tag">적용 미리보기</span>
+                            <div class="micro-preview-title">
+                                <i class="fa-solid fa-robot icon-grad-brand"></i>
+                                <span>V24 쉬운 말 AI</span>
+                            </div>
+                            <div class="micro-preview-bubble">
+                                "안녕하세요! 무엇을 도와드릴까요?"
+                            </div>
+                            <div class="micro-preview-input">
+                                <div class="micro-microphone-btn">
+                                    <i class="fa-solid fa-microphone"></i>
+                                </div>
+                                <div class="micro-text-input">
+                                    크고 또렷하게 말씀해보세요...
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CTA Actions -->
+                        <div class="done-action-wrapper">
+                            <button class="done-submit-btn" onclick="focusDevice(1)">
+                                <i class="fa-solid fa-circle-play" style="color: white; font-size: 16px;"></i>
+                                <span>세팅 완료 — 시작하기</span>
+                            </button>
+                            <span class="done-reconfigure-btn" onclick="focusDevice(3)">다시 설정하기</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Tab Bar -->
+                    <div class="mobile-tab-bar">
+                        <a class="mobile-tab-item" style="opacity: 0.55;" onclick="focusDevice(1)">
+                            <i class="fa-solid fa-comment icon-grad-brand"></i>
+                            <span>채팅</span>
+                        </a>
+                        <a class="mobile-tab-item active">
+                            <i class="fa-solid fa-gear icon-grad-purple"></i>
+                            <span>세팅</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- JavaScript for Live Interactive Prototype Features -->
+    <script>
+        // Interactive state helpers
+        function focusDevice(screenNum) {
+            const el = document.getElementById(`device-screen-${screenNum}`);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                // Add a brief glow effect
+                el.style.borderColor = 'var(--brand-primary)';
+                setTimeout(() => {
+                    el.style.borderColor = 'var(--text-primary)';
+                }, 1000);
+            }
+        }
+
+        // Screen 1 & 2: Chat Simulation
+        function simulateSearch(keyword) {
+            // Focus Screen 2 to show results
+            focusDevice(2);
+            
+            const chatContent = document.getElementById('chat-content-area');
+            if (!chatContent) return;
+
+            // Generate user message and bot response dynamic simulation
+            const chatView = chatContent.querySelector('.chat-scroll-view');
+            
+            // Clear existing and construct new dynamic simulation if needed
+            chatView.innerHTML = `
+                <div class="chat-bubble-user">
+                    ${keyword}
+                </div>
+                
+                <div class="chat-bubble-ai-container">
+                    <div class="chat-ai-profile-row">
+                        <div class="chat-ai-avatar">
+                            <i class="fa-solid fa-robot icon-grad-brand" style="font-size: 13px;"></i>
+                        </div>
+                        <span>V24 AI 도우미</span>
+                        <i class="fa-solid fa-volume-high icon-grad-purple" style="font-size: 13px; margin-left: 2px; cursor: pointer;"></i>
+                    </div>
+                    <div class="chat-bubble-ai-card">
+                        <p>"${keyword}"에 대해 찾아보았어요. 💻</p>
+                        <p style="font-weight: 800; display: flex; align-items: center; gap: 4px;">
+                            <i class="fa-solid fa-circle-info icon-grad-brand"></i>
+                            <span>도움 정책 정보</span>
+                        </p>
+                        <p style="font-size: 13px; padding-left: 10px; border-left: 2.5px solid var(--brand-primary); margin-left: 2px;">
+                            해당 서비스는 V24 맞춤 설정 시 제공되는 간편 신청 및 서류 간소화 대상에 포함되는 항목입니다.
+                        </p>
+                        <p>아래 공식 신청 포털에서 조회가 가능합니다.</p>
+                    </div>
+                    
+                    <div class="chat-attachment-cards">
+                        <div class="attachment-link-card">
+                            <div class="link-card-meta">
+                                <div class="link-card-icon-wrapper">
+                                    <i class="fa-solid fa-landmark icon-grad-brand" style="font-size: 15px;"></i>
+                                </div>
+                                <div class="link-card-info">
+                                    <span class="link-card-name">정부24 서비스 연계</span>
+                                    <span class="link-card-domain">www.gov.kr</span>
+                                </div>
+                            </div>
+                            <a href="#" class="link-card-action-btn">
+                                <span>정부24 바로가기</span>
+                                <i class="fa-solid fa-arrow-right icon-grad-brand" style="font-size: 11px;"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 4px; padding-left: 34px;">
+                    <div style="font-size: 12px; color: var(--text-secondary); font-weight: 800; margin-bottom: 6px;">
+                        혹시 다른 것도 궁금하신가요?
+                    </div>
+                    <div class="chips-scroll-row">
+                        <div class="suggestion-chip" onclick="simulateSearch('장애인 혜택 조회')">장애인 혜택 조회</div>
+                        <div class="suggestion-chip" onclick="simulateSearch('취업 성공 패키지')">취업 성공 패키지</div>
+                    </div>
+                </div>
+            `;
+            
+            // Auto scroll down
+            chatContent.scrollTop = chatContent.scrollHeight;
+        }
+
+        function resetChatScreen() {
+            const chatContent = document.getElementById('chat-content-area');
+            if (!chatContent) return;
+            
+            const chatView = chatContent.querySelector('.chat-scroll-view');
+            chatView.innerHTML = `
+                <div class="chat-bubble-user">
+                    장애인 활동지원서비스 신청 방법 알려줘
+                </div>
+                
+                <div class="chat-bubble-ai-container">
+                    <div class="chat-ai-profile-row">
+                        <div class="chat-ai-avatar">
+                            <i class="fa-solid fa-robot icon-grad-brand" style="font-size: 13px;"></i>
+                        </div>
+                        <span>V24 AI 도우미</span>
+                        <i class="fa-solid fa-volume-high icon-grad-purple" style="font-size: 13px; margin-left: 2px; cursor: pointer;"></i>
+                    </div>
+                    <div class="chat-bubble-ai-card">
+                        <p>장애인 활동지원서비스는 만 6세 이상 등록 장애인이 신청 가능해요. 🙂</p>
+                        <p style="font-weight: 800; display: flex; align-items: center; gap: 4px;">
+                            <i class="fa-regular fa-clipboard icon-grad-brand"></i>
+                            <span>📋 신청 방법</span>
+                        </p>
+                        <p style="font-size: 13px; padding-left: 10px; border-left: 2.5px solid var(--brand-primary); margin-left: 2px;">
+                            1. 주민센터 방문 or 복지로 온라인 신청<br>
+                            2. 서비스 지원 종합조사 실시<br>
+                            3. 수급자격 결정 후 급여 시작
+                        </p>
+                        <p>아래 링크에서 바로 신청할 수 있어요!</p>
+                    </div>
+                    
+                    <div class="chat-attachment-cards">
+                        <div class="attachment-link-card">
+                            <div class="link-card-meta">
+                                <div class="link-card-icon-wrapper">
+                                    <i class="fa-solid fa-building-columns icon-grad-brand" style="font-size: 15px;"></i>
+                                </div>
+                                <div class="link-card-info">
+                                    <span class="link-card-name">복지로 온라인 신청</span>
+                                    <span class="link-card-domain">www.bokjiro.go.kr</span>
+                                </div>
+                            </div>
+                            <a href="https://www.bokjiro.go.kr" target="_blank" class="link-card-action-btn">
+                                <span>활동지원서비스 바로 신청</span>
+                                <i class="fa-solid fa-arrow-right icon-grad-brand" style="font-size: 11px;"></i>
+                            </a>
+                        </div>
+                        
+                        <div class="attachment-link-card">
+                            <div class="link-card-meta">
+                                <div class="link-card-icon-wrapper">
+                                    <i class="fa-solid fa-landmark icon-grad-purple" style="font-size: 15px;"></i>
+                                </div>
+                                <div class="link-card-info">
+                                    <span class="link-card-name">정부24 민원 안내</span>
+                                    <span class="link-card-domain">www.gov.kr</span>
+                                </div>
+                            </div>
+                            <a href="https://www.gov.kr" target="_blank" class="link-card-action-btn">
+                                <span>신청 서류 확인하기</span>
+                                <i class="fa-solid fa-arrow-right icon-grad-purple" style="font-size: 11px;"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 4px; padding-left: 34px;">
+                    <div style="font-size: 12px; color: var(--text-secondary); font-weight: 800; margin-bottom: 6px;">
+                        혹시 다른 것도 궁금하신가요?
+                    </div>
+                    <div class="chips-scroll-row">
+                        <div class="suggestion-chip" onclick="simulateSearch('활동지원 급여 금액은?')">활동지원 급여 금액은?</div>
+                        <div class="suggestion-chip" onclick="simulateSearch('신청 서류는 무엇인가요?')">신청 서류는 무엇인가요?</div>
+                    </div>
+                </div>
+            `;
+            chatContent.scrollTop = 0;
+        }
+
+        // Screen 3: Interactive Survey Logic
+        let currentSurveyStep = 1;
+        const surveyAnswers = {
+            q1: 0, // default physical
+            q2: [0], // subcategories
+            q3: [0, 1], // discomforts
+            q4: 0, // inputs
+            q5: 0  // interface
+        };
+
+        const surveyQuestions = [
+            {
+                stepNum: 1,
+                title: "Q1. 장애 대분류 선택",
+                desc: "어떤 유형의 장애가 있으신가요? (1개 선택)",
+                options: [
+                    { text: "① 외부 신체기능의 장애", val: "physical" },
+                    { text: "② 내부기관의 장애", val: "internal" },
+                    { text: "③ 정신적 장애", val: "mental" },
+                    { text: "④ 해당 없음 / 잘 모르겠어요", val: "none" }
+                ],
+                multiple: false
+            },
+            {
+                stepNum: 2,
+                title: "Q2. 상세 소분류 선택",
+                desc: "조금 더 구체적으로 선택해주세요. (복수 선택 가능)",
+                // Dependent on Q1 choice, will load list dynamically
+                multiple: true
+            },
+            {
+                stepNum: 3,
+                title: "Q3. 주요 불편 상황",
+                desc: "서비스 이용 중 가장 불편한 상황은 무엇인가요? (복수 선택 가능)",
+                options: [
+                    { text: "화면 글자·이미지 보기 어려워요", val: "vision" },
+                    { text: "키보드·터치 입력이 불편해요", val: "touch" },
+                    { text: "소리를 듣기 어려워요", val: "hearing" },
+                    { text: "말하거나 글을 이해하기 어려워요", val: "cognitive" },
+                    { text: "집중하거나 기억하는 게 어려워요", val: "memory" },
+                    { text: "장시간 사용이 체력적으로 힘들어요", val: "stamina" }
+                ],
+                multiple: true
+            },
+            {
+                stepNum: 4,
+                title: "Q4. 선호 입력 방식",
+                desc: "주로 어떤 방식으로 스마트폰을 사용하시나요? (1개 선택)",
+                options: [
+                    { text: "① 터치 위주", val: "touch_pref" },
+                    { text: "② 음성 위주", val: "voice_pref" },
+                    { text: "③ 키보드 위주", val: "keyboard_pref" },
+                    { text: "④ 잘 모르겠어요", val: "unknown_pref" }
+                ],
+                multiple: false
+            },
+            {
+                stepNum: 5,
+                title: "Q5. 선호 화면 환경",
+                desc: "화면이 어떻게 보이는 게 편하신가요? (1개 선택)",
+                options: [
+                    { text: "글자가 크게 보이면 좋겠어요", val: "large_text" },
+                    { text: "색상 대비가 강하면 좋겠어요", val: "high_contrast" },
+                    { text: "화면이 단순할수록 좋아요", val: "simple_ui" },
+                    { text: "현재 기본 설정이 편해요", val: "default_ui" }
+                ],
+                multiple: false
+            }
+        ];
+
+        const q2SubOptions = {
+            physical: [
+                { text: "지체 장애", val: "지체" },
+                { text: "뇌병변 장애", val: "뇌병변" },
+                { text: "시각 장애", val: "시각" },
+                { text: "청각 장애", val: "청각" },
+                { text: "언어 장애", val: "언어" },
+                { text: "안면 장애", val: "안면" }
+            ],
+            internal: [
+                { text: "신장 장애", val: "신장" },
+                { text: "심장 장애", val: "심장" },
+                { text: "간 장애", val: "간" },
+                { text: "호흡기 장애", val: "호흡기" },
+                { text: "장루·요루 장애", val: "장루" },
+                { text: "뇌전증 장애", val: "뇌전증" }
+            ],
+            mental: [
+                { text: "지적 장애", val: "지적" },
+                { text: "정신 장애", val: "정신" },
+                { text: "발달 장애", val: "발달" }
+            ],
+            none: [
+                { text: "해당 사항 없음", val: "none" }
+            ]
+        };
+
+        function renderSurveyStep() {
+            // Update Stepper Visuals
+            const stepperNodes = document.querySelectorAll('.stepper-node');
+            stepperNodes.forEach((node, idx) => {
+                const stepIdx = idx + 1;
+                node.className = 'stepper-node';
+                if (stepIdx === currentSurveyStep) {
+                    node.classList.add('active');
+                } else if (stepIdx < currentSurveyStep) {
+                    node.classList.add('done');
+                }
+            });
+
+            document.getElementById('survey-step-label').textContent = `Q${currentSurveyStep} 단계 진행 중 (${currentSurveyStep} / 5)`;
+
+            const qInfo = surveyQuestions[currentSurveyStep - 1];
+            
+            // For Q2, we determine options dynamically from Q1 choice
+            let options = [];
+            if (currentSurveyStep === 2) {
+                const q1SelectionIdx = surveyAnswers.q1;
+                const q1CategoryVal = surveyQuestions[0].options[q1SelectionIdx].val;
+                options = q2SubOptions[q1CategoryVal] || q2SubOptions.none;
+                qInfo.options = options;
+            } else {
+                options = qInfo.options;
+            }
+
+            // Render Header
+            document.getElementById('survey-q-header').innerHTML = `
+                <span class="survey-title">${qInfo.title}</span>
+                <span class="survey-desc">${qInfo.desc}</span>
+            `;
+
+            // Render Options
+            const container = document.getElementById('survey-options-container');
+            container.innerHTML = '';
+
+            options.forEach((opt, idx) => {
+                let isSelected = false;
+                if (qInfo.multiple) {
+                    const ansArr = surveyAnswers[`q${currentSurveyStep}`] || [];
+                    isSelected = ansArr.includes(idx);
+                } else {
+                    isSelected = (surveyAnswers[`q${currentSurveyStep}`] === idx);
+                }
+
+                const itemDiv = document.createElement('div');
+                itemDiv.className = `survey-option-item ${isSelected ? 'selected' : ''}`;
+                itemDiv.onclick = () => selectSurveyOption(idx);
+
+                // Icon selection
+                let leftIconHtml = '';
+                if (qInfo.multiple) {
+                    leftIconHtml = isSelected 
+                        ? `<i class="fa-solid fa-square-check icon-grad-brand" style="font-size: 16px;"></i>`
+                        : `<i class="fa-regular fa-square icon-grad-blue" style="font-size: 16px; opacity: 0.4;"></i>`;
+                } else {
+                    leftIconHtml = isSelected
+                        ? `<i class="fa-solid fa-circle-dot icon-grad-brand" style="font-size: 16px;"></i>`
+                        : `<i class="fa-regular fa-circle icon-grad-blue" style="font-size: 16px; opacity: 0.4;"></i>`;
+                }
+
+                const checkIconHtml = isSelected 
+                    ? `<i class="fa-solid fa-circle-check icon-grad-brand" style="font-size: 18px;"></i>` 
+                    : '';
+
+                itemDiv.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        ${leftIconHtml}
+                        <span class="survey-option-text">${opt.text}</span>
+                    </div>
+                    ${checkIconHtml}
+                `;
+                container.appendChild(itemDiv);
+            });
+
+            // Update prev/next buttons
+            const prevBtn = document.getElementById('survey-prev-btn');
+            const nextBtn = document.getElementById('survey-next-btn');
+
+            if (currentSurveyStep === 1) {
+                prevBtn.className = 'survey-btn survey-btn-prev';
+            } else {
+                prevBtn.className = 'survey-btn survey-btn-prev active-btn';
+            }
+
+            if (currentSurveyStep === 5) {
+                nextBtn.innerHTML = `<span>완료</span><i class="fa-solid fa-check" style="color: white;"></i>`;
+            } else {
+                nextBtn.innerHTML = `<span>다음</span><i class="fa-solid fa-arrow-right" style="color: white;"></i>`;
+            }
+        }
+
+        function selectSurveyOption(idx) {
+            const qInfo = surveyQuestions[currentSurveyStep - 1];
+            if (qInfo.multiple) {
+                let ansArr = surveyAnswers[`q${currentSurveyStep}`] || [];
+                if (ansArr.includes(idx)) {
+                    ansArr = ansArr.filter(i => i !== idx);
+                } else {
+                    ansArr.push(idx);
+                }
+                surveyAnswers[`q${currentSurveyStep}`] = ansArr;
+            } else {
+                surveyAnswers[`q${currentSurveyStep}`] = idx;
+            }
+            renderSurveyStep();
+        }
+
+        function prevSurveyStep() {
+            if (currentSurveyStep > 1) {
+                currentSurveyStep--;
+                renderSurveyStep();
+            }
+        }
+
+        function nextSurveyStep() {
+            if (currentSurveyStep < 5) {
+                currentSurveyStep++;
+                renderSurveyStep();
+            } else {
+                // Submit setting questionnaire and redirect to screen 4
+                focusDevice(4);
+            }
+        }
+
+        function goToSurveyStep(step) {
+            currentSurveyStep = step;
+            renderSurveyStep();
+        }
+
+        function skipSurvey() {
+            surveyAnswers.q1 = 3; // "해당 없음"
+            surveyAnswers.q2 = [0];
+            surveyAnswers.q3 = [];
+            surveyAnswers.q4 = 0;
+            surveyAnswers.q5 = 3; // "기본 설정"
+            currentSurveyStep = 5;
+            focusDevice(4);
+        }
+
+        // Initialize Screen 3 render
+        renderSurveyStep();
+    </script>
+</body>
+
+</html>

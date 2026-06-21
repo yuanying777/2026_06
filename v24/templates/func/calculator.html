@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>수급 VS 취업 계산기</title>
+    <link rel="stylesheet" href="static/css/common.css">
+    <link rel="stylesheet" href="static/css/form.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app">
+        <!-- 상단 헤더 (흰색 텍스트 및 아이콘 적용, 뒤로가기 포함, common.css 헤더 크기와 100% 동기화) -->
+        <header class="app-header" style="background: var(--grad-brand); color: #FFFFFF; display: flex; align-items: center; justify-content: space-between; height: 60px; padding: 0 16px; flex-shrink: 0; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);">
+            <div class="header-left" style="display: flex; align-items: center; gap: 2px;">
+                <button id="backBtn" aria-label="뒤로가기" style="background: none; border: none; color: #FFFFFF; font-size: 18px; cursor: pointer; padding: 4px; display: none; margin-right: 4px;">
+                    <i class="fa-solid fa-chevron-left" style="color: #FFFFFF;"></i>
+                </button>
+                <img src="static/img/logo.png" alt="V24 Logo" style="vertical-align: middle;">
+                <span class="gov-24">24</span>
+                <span class="header-sub">수급계산기</span>
+            </div>
+            <div class="header-right" style="display: flex; gap: 12px; align-items: center;">
+                <button id="bwToggle" aria-label="색상 모드 전환" style="background: none; border: none; color: #FFFFFF; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 4px;">
+                    <i class="fa-solid fa-circle-half-stroke" style="color: #FFFFFF;"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- 메인 스크롤 영역 (바깥 배경 흰색 복원) -->
+        <main class="content">
+
+            <!-- ================= 입력 화면 섹션 ================= -->
+            <div id="inputFormSection" class="calculator-container">
+                
+                <div style="margin-bottom: 8px; padding: 0 16px;">
+                    <h1 style="font-size: 24px; font-weight: 800; color: var(--brand-primary); margin: 0 0 8px 0;"><i class="fa-solid fa-calculator" style="margin-right: 8px;"></i>수급 VS 취업 시뮬레이션</h1>
+                    <p style="font-size: 18px; color: var(--text-secondary); margin: 0; line-height: 1.6; font-weight: 600;">
+                        일을 시작했을 때 내 수급 자격과 소득액 변동을 실시간 보건복지부 공식 기준 기반으로 비교해 드려요.
+                    </p>
+                </div>
+
+                <!-- STEP 1 — 기본 정보 설정 -->
+                <section class="step-section">
+                    <div class="step-header">
+                        <span class="step-badge">STEP 1</span>
+                        <h2 class="step-title">기본 정보 설정</h2>
+                    </div>
+
+                    <!-- 장애 정도 (2줄 레이아웃 적용) -->
+                    <div>
+                        <span class="field-title">
+                            <!-- --grad-purple-blue 적용된 icon-grad-purple 사용 -->
+                            <i class="fa-solid fa-wheelchair icon-grad-purple"></i> 장애 정도
+                        </span>
+                        <div class="radio-group">
+                            <label class="radio-card selected" id="labelDisabilityLight" style="padding: 10px 8px;">
+                                <input type="radio" name="disability" value="light" checked>
+                                <div class="card-content">
+                                    <span class="card-text" style="font-size: 19px; font-weight: 700;">경증 장애</span>
+                                </div>
+                            </label>
+                            <label class="radio-card" id="labelDisabilityHeavy" style="padding: 10px 8px;">
+                                <input type="radio" name="disability" value="heavy">
+                                <div class="card-content">
+                                    <span class="card-text" style="font-size: 19px; font-weight: 700;">중증 장애</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- STEP 2 — 현재 수급 및 급여 현황 (가이드라인 준수) -->
+                <section class="step-section">
+                    <div class="step-header">
+                        <span class="step-badge">STEP 2</span>
+                        <h2 class="step-title">현재 수급 및 급여 현황</h2>
+                    </div>
+
+                    <!-- 생계급여 수급 여부 (2줄 레이아웃 적용) -->
+                    <div class="input-row" style="margin-bottom: 20px;">
+                        <span class="field-title">
+                            <!-- --grad-yellow-brand 적용 -->
+                            <i class="fa-solid fa-hand-holding-dollar icon-grad-yellow-brand"></i> 생계급여 수급 여부
+                        </span>
+                        <div class="radio-group">
+                            <label class="radio-card selected" id="labelHasLivingYes" style="padding: 10px 8px;">
+                                <input type="radio" name="hasLiving" value="1" checked>
+                                <div class="card-content">
+                                    <span class="card-text" style="font-size: 19px; font-weight: 700;">받고 있음</span>
+                                </div>
+                            </label>
+                            <label class="radio-card" id="labelHasLivingNo" style="padding: 10px 8px;">
+                                <input type="radio" name="hasLiving" value="0">
+                                <div class="card-content">
+                                    <span class="card-text" style="font-size: 19px; font-weight: 700;">안 받음</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 보장가구원 수 (생계급여 "받고 있음" 선택 시 노출, 상하 패딩 1/2로 지정) -->
+                    <div class="conditional-container" id="memberCountContainer" style="display: block;">
+                        <!-- 사람 아이콘: 상단 중앙 배치, --grad-brand 적용 -->
+                        <div style="text-align: center; margin-bottom: 10px;">
+                            <i class="fa-solid fa-people-group icon-grad-brand" style="font-size: 36px;"></i>
+                        </div>
+                        <span class="field-title" style="justify-content: center; text-align: center;">
+                            현재 몇 인 가구 기준으로<br>생계급여를 받고 계신가요?
+                        </span>
+                        <div class="radio-group five">
+                            <label class="radio-card selected" id="labelMember1" style="padding: 8px 4px;">
+                                <input type="radio" name="memberCount" value="1" checked>
+                                <div class="card-content">
+                                    <span class="card-text">1인</span>
+                                </div>
+                            </label>
+                            <label class="radio-card" id="labelMember2" style="padding: 8px 4px;">
+                                <input type="radio" name="memberCount" value="2">
+                                <div class="card-content">
+                                    <span class="card-text">2인</span>
+                                </div>
+                            </label>
+                            <label class="radio-card" id="labelMember3" style="padding: 8px 4px;">
+                                <input type="radio" name="memberCount" value="3">
+                                <div class="card-content">
+                                    <span class="card-text">3인</span>
+                                </div>
+                            </label>
+                            <label class="radio-card" id="labelMember4" style="padding: 8px 4px;">
+                                <input type="radio" name="memberCount" value="4">
+                                <div class="card-content">
+                                    <span class="card-text">4인</span>
+                                </div>
+                            </label>
+                            <label class="radio-card" id="labelMember5" style="padding: 8px 4px;">
+                                <input type="radio" name="memberCount" value="5">
+                                <div class="card-content">
+                                    <span class="card-text">5인</span>
+                                </div>
+                            </label>
+                        </div>
+                        <!-- 설명 아이콘 + 토글 텍스트 -->
+                        <button type="button" class="help-trigger" id="memberHelpBtn" style="margin-top: 0;">
+                            <i class="fa-solid fa-circle-question icon-grad-yellow"></i>
+                            <span>가구원 수란?</span>
+                        </button>
+                        <div class="help-box" id="memberHelpBox">
+                            수급자 본인을 포함해 함께 생계를 같이하는 가족 수입니다. 급여 결정통지서에 적힌 '가구원 수'를 확인하세요.
+                        </div>
+                    </div>
+
+                    <!-- 현재 받는 장애급여 (장애 정도 경증/중증에 연동되어 자동 필터링, 문구 치환 적용) -->
+                    <div class="input-row">
+                        <span class="field-title">
+                            <!-- 핑크-퍼フル 그라데이션 적용 -->
+                            <i class="fa-solid fa-shield-heart icon-grad-pink-purple"></i> 장애급여 수급 현황
+                        </span>
+                        <div class="radio-row-list">
+                            <!-- 경증일 때 분기 노출 -->
+                            <label class="radio-row-card selected" id="labelDisabPayLightYes">
+                                <input type="radio" name="disabPayOpt" value="light_yes" checked>
+                                <span class="card-title">장애수당 (경증: 월 6만원)</span>
+                                <div class="custom-radio-icon"></div>
+                            </label>
+                            
+                            <!-- 중증일 때 분기 노출 (기본 숨김, JS 동적 전환) -->
+                            <label class="radio-row-card" id="labelDisabPayHeavyYes" style="display: none;">
+                                <input type="radio" name="disabPayOpt" value="heavy_yes">
+                                <span class="card-title">장애인연금 (중증: 최대 439,700원)</span>
+                                <div class="custom-radio-icon"></div>
+                            </label>
+                            
+                            <!-- 해당 없음 선택지 -->
+                            <label class="radio-row-card" id="labelDisabPayNone">
+                                <input type="radio" name="disabPayOpt" value="none">
+                                <span class="card-title">해당 없음 / 안 받고 있음</span>
+                                <div class="custom-radio-icon"></div>
+                            </label>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- STEP 3 — 소득세 우대 조건 -->
+                <section class="step-section">
+                    <div class="step-header">
+                        <span class="step-badge">STEP 3</span>
+                        <h2 class="step-title">소득세 우대 조건</h2>
+                    </div>
+                    <p class="step-desc" style="margin-bottom: 12px;">해당되는 감면 항목 1개를 선택하세요. 다시 누르면 해제됩니다.</p>
+
+                    <!-- 중소기업 청년 감면 (90%) -->
+                    <div class="radio-row-card" id="cardSMEYouth" style="cursor:pointer;">
+                        <div style="display:flex; flex-direction:column; flex:1; gap:2px;">
+                            <span class="card-title">중소기업 청년 소득세 감면 (90%)</span>
+                            <span style="font-size:15px; color:var(--text-muted); font-weight:500;">만 15~34세 · 중소기업 재직 · 감면율 90% · 최대 5년 · 한도 150만원/년</span>
+                        </div>
+                        <div class="custom-radio-icon"></div>
+                    </div>
+
+                    <!-- 장애인 감면 (70%) -->
+                    <div class="radio-row-card" id="cardDisabledReduction" style="cursor:pointer; margin-top:8px;">
+                        <div style="display:flex; flex-direction:column; flex:1; gap:2px;">
+                            <span class="card-title">장애인 감면 (70%)</span>
+                            <span style="font-size:15px; color:var(--text-muted); font-weight:500;">나이 제한 없음 · 중소기업 재직 · 감면율 70% · 3년 · 한도 200만원/년</span>
+                        </div>
+                        <div class="custom-radio-icon"></div>
+                    </div>
+                </section>
+
+                <!-- STEP 4 — 예상 근무 조건 설정 (가이드라인 준수) -->
+                <section class="step-section">
+                    <div class="step-header">
+                        <span class="step-badge">STEP 4</span>
+                        <h2 class="step-title">예상 근무 조건 설정</h2>
+                    </div>
+
+                    <!-- 예상 시급 -->
+                    <div class="input-row">
+                        <div class="label-row-with-btn">
+                            <!-- 노랑-민트 그라데이션 적용 -->
+                            <span class="input-label"><i class="fa-solid fa-coins icon-grad-yellow"></i> 예상 시급</span>
+                            <button type="button" class="preset-badge-btn" id="wagePresetBtn">
+                                <i class="fa-solid fa-bolt"></i> 2026 최저시급: 10,320₩
+                            </button>
+                        </div>
+                        <div class="input-field-wrap">
+                            <input type="number" id="hourlyWage" class="form-input" value="10320" min="0">
+                            <span class="input-suffix">원</span>
+                        </div>
+                    </div>
+
+                    <!-- 하루 예상 근무시간 -->
+                    <div class="input-row">
+                        <span class="input-label">하루 예상 근무시간</span>
+                        <div class="input-field-wrap">
+                            <input type="number" id="dailyHours" class="form-input" value="4" min="0" max="24">
+                            <span class="input-suffix">시간</span>
+                        </div>
+                    </div>
+
+                    <!-- 일주일 근무일수 -->
+                    <div class="input-row">
+                        <span class="input-label">일주일 근무일수</span>
+                        <div class="input-field-wrap">
+                            <input type="number" id="weeklyDays" class="form-input" value="5" min="0" max="7">
+                            <span class="input-suffix">일</span>
+                        </div>
+                    </div>
+
+                    <!-- 자동 계산 영역 (하늘색 박스) -->
+                    <div class="calc-result-box">
+                        <div class="calc-result-line">
+                            <span>세전 월급:</span>
+                            <span class="calc-result-val primary" id="calcGrossVal">0원</span>
+                        </div>
+                        <div class="calc-result-line">
+                            <span>세후 월급:</span>
+                            <span class="calc-result-val primary" id="calcNetVal">0원</span>
+                        </div>
+                    </div>
+
+                    <!-- 세후 월급 직접 수정 -->
+                    <div class="input-row">
+                        <span class="input-label">세후 월급 (직접 수정 가능)</span>
+                        <div class="input-field-wrap">
+                            <input type="number" id="netSalary" class="form-input" value="0" min="0">
+                            <span class="input-suffix">원</span>
+                        </div>
+                    </div>
+
+                    <!-- 주 15시간 미만 안내 문구 -->
+                    <div class="info-notice" id="hoursWarningNotice">
+                        <i class="fa-solid fa-triangle-exclamation" style="margin-right: 4px; color: var(--text-secondary);"></i>
+                        <span>주 15시간 미만 근무로 4대보험 적용이 제외될 수 있으나, 수급 유지 여부는 소득 기준으로 판단됩니다.</span>
+                    </div>
+                </section>
+
+                <!-- 분석 버튼 -->
+                <div class="submit-container">
+                    <button type="button" class="grad-btn" id="analyzeBtn">
+                        <i class="fa-solid fa-chart-pie" style="color: #ffffff;"></i>
+                        <span>결과 분석하기</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ================= 결과 화면 섹션 ================= -->
+            <div id="resultSection" class="results-wrapper" style="display: none;">
+                
+                <!-- 내가 입력한 조건 요약 (4개 그리드 카드) -->
+                <div>
+                    <h3 class="summary-grid-title">
+                        <i class="fa-solid fa-circle-info icon-grad-brand"></i> 내가 입력한 조건 요약
+                    </h3>
+                    <div class="summary-grid">
+                        <div class="summary-item-card">
+                            <!-- 노랑-민트 그라데이션 적용 -->
+                            <div class="summary-item-icon"><i class="fa-solid fa-people-group icon-grad-yellow"></i></div>
+                            <div class="summary-item-info">
+                                <span class="summary-item-label">가구원 수</span>
+                                <span class="summary-item-value" id="summaryMember">1인 가구</span>
+                            </div>
+                        </div>
+                        <div class="summary-item-card">
+                            <!-- --grad-purple-blue 적용된 icon-grad-purple 사용 -->
+                            <div class="summary-item-icon"><i class="fa-solid fa-wheelchair icon-grad-purple"></i></div>
+                            <div class="summary-item-info">
+                                <span class="summary-item-label">장애 정도</span>
+                                <span class="summary-item-value" id="summaryDisability">경증 장애</span>
+                            </div>
+                        </div>
+                        <div class="summary-item-card">
+                            <!-- 핑크-퍼플 그라데이션 적용 -->
+                            <div class="summary-item-icon"><i class="fa-solid fa-hand-holding-dollar icon-grad-pink-purple"></i></div>
+                            <div class="summary-item-info">
+                                <span class="summary-item-label">생계급여</span>
+                                <span class="summary-item-value" id="summaryHasLiving">생계급여</span>
+                            </div>
+                        </div>
+                        <div class="summary-item-card">
+                            <!-- 노랑-민트 그라데이션 적용 -->
+                            <div class="summary-item-icon"><i class="fa-solid fa-wallet icon-grad-yellow"></i></div>
+                            <div class="summary-item-info">
+                                <span class="summary-item-label">예상 세후월급</span>
+                                <span class="summary-item-value" id="summaryNetSalary">1,500,000원</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 메인 결과 비교 카드 (테두리 적용, 가이드라인 디자인 준수) -->
+                <div class="result-card blue-themed" id="mainResultCard">
+                    <!-- 결과 뱃지 -->
+                    <div class="result-badge-top" id="resultBadge">결과</div>
+                    
+                    
+                    <div class="calc-table-box">
+                        <!-- 일을 안 할 때 -->
+                        <div style="font-size: 22px; color: var(--brand-primary); font-weight: 800; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
+                            <span style="display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--grad-brand); color: #fff; font-size: 14px; font-weight: 800; padding: 4px; flex-shrink: 0;">A</span>
+                            일을 안 할 때
+                        </div>
+                        <div class="calc-table-row">
+                            <span>생계급여</span>
+                            <span class="calc-table-val" id="tableIdleLivingPay">0원</span>
+                        </div>
+                        <div class="calc-table-row" id="tableIdleDisabRow" style="display: none;">
+                            <span id="tableIdleDisabLabel">장애급여</span>
+                            <span class="calc-table-val" id="tableIdleDisabPay">0원</span>
+                        </div>
+                        <div class="calc-table-row" style="border-top: 1px solid var(--border); padding-top: 8px; margin-top: 4px; font-weight: 800; color: var(--text-primary);">
+                            <span>합계</span>
+                            <span class="calc-table-val" id="tableIdleTotal">0원</span>
+                        </div>
+                        
+                        <!-- 구분선 -->
+                        <div style="border-top: 2px dashed var(--brand-primary); margin: 16px 0; opacity: 0.3;"></div>
+
+                        <!-- 일을 할 때 -->
+                        <div style="font-size: 22px; color: var(--brand-primary); font-weight: 800; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;" id="resWorkTitle">
+                            <span style="display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--grad-brand); color: #fff; font-size: 14px; font-weight: 800; padding: 4px; flex-shrink: 0;">B</span>
+                            하루 8시간, 주 5일 일하면
+                        </div>
+                        <div class="calc-table-row">
+                            <span>월급 (세후)</span>
+                            <span class="calc-table-val" id="tableWorkSalary">0원</span>
+                        </div>
+                        <div class="calc-table-row">
+                            <span>생계급여 (보충급여)</span>
+                            <span class="calc-table-val" id="tableWorkLivingPay">0원</span>
+                        </div>
+                        <div class="calc-table-row" id="tableWorkDisabRow" style="display: none;">
+                            <span id="tableWorkDisabLabel">장애급여</span>
+                            <span class="calc-table-val" id="tableWorkDisabPay">0원</span>
+                        </div>
+                        <div class="calc-table-row" style="font-size: 16px; color: var(--text-muted);">
+                            <span>(생계급여 차감액)</span>
+                            <span class="calc-table-val" id="tableReductionAmount">0원</span>
+                        </div>
+                        <div class="calc-table-row" style="border-top: 1px solid var(--border); padding-top: 8px; margin-top: 4px; font-weight: 800; color: var(--text-primary);">
+                            <span>합계</span>
+                            <span class="calc-table-val" id="tableWorkTotal">0원</span>
+                        </div>
+                    </div>
+
+                    <!-- 최종 차액 강조 (가이드라인 박스) -->
+                    <div style="margin-top: 16px; text-align: center;" id="resHighlightBox">
+                        <span style="font-size: 24px; font-weight: 800;" id="resTotalNetProfit">매월 <span id="resTotalNetProfitAmount" style="background: var(--grad-pink-purple); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">0원</span> 더 받아요</span>
+                    </div>
+
+                    <!-- 재산소득 가정 주의사항 고정 노출 (가이드라인 준수) -->
+                    <p style="font-size: 16px; color: var(--text-muted); line-height: 1.5; margin: 14px 0 0 0; text-align: justify; font-weight: 500;">
+                        ※ 위 생계급여는 재산 소득을 0원으로 가정한 금액입니다. 실제 전월세 보증금·예금 등 재산이 있으면 소득인정액에 더해져 생계급여가 더 줄거나 끊길 수 있습니다. 정확한 금액은 복지로 또는 주민센터에서 확인하세요.
+                    </p>
+                </div>
+
+
+                <!-- 카드 2 — 미수급 신청 유도 (조건부 노출, 가이드라인 완벽 매칭) -->
+                <div class="result-card" id="recommendationCard" style="display: none; border-color: var(--border); padding: 20px;">
+                    <div style="font-size: 16px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 10px; display: flex; align-items: center; gap: 6px;">
+                        <i class="fa-solid fa-bell icon-grad-brand"></i>
+                        <span>지금 신청할 수 있어요</span>
+                    </div>
+                    <div id="recommendText" style="font-size: 18px; color: var(--text-secondary); font-weight: 700; line-height: 1.5; margin-bottom: 12px;">
+                        생계급여를 받고 있지 않으시네요. 지금 신청해 보세요.
+                    </div>
+                    <div id="recommendBtnRow" style="display: flex; flex-direction: column; gap: 8px;">
+                        <!-- buttons dynamically inserted here -->
+                    </div>
+                    <p style="font-size: 16px; color: var(--text-muted); font-weight: 600; margin: 8px 0 0 0;">
+                        온라인 신청 또는 가까운 주민센터 방문으로 신청할 수 있어요.
+                    </p>
+                </div>
+
+                <!-- 도움/피드백 영역 -->
+                <div class="feedback-section" style="flex-direction: column; align-items: flex-start;">
+                    <span class="feedback-title"><i class="fa-solid fa-comment-dots" style="margin-right: 6px;"></i>도움이 되셨나요?</span>
+                    <div class="feedback-btn-row" style="margin-top: 10px;">
+                        <button type="button" class="feedback-btn" id="feedbackNoBtn">
+                            <i class="fa-solid fa-thumbs-down fb-icon fb-icon-no"></i>
+                            <span>아니오</span>
+                        </button>
+                        <button type="button" class="feedback-btn" id="feedbackYesBtn">
+                            <i class="fa-solid fa-thumbs-up fb-icon"></i>
+                            <span>응, 이득!</span>
+                        </button>
+                    </div>
+                    <!-- 제출 버튼 / 완료 메시지 (같은 자리에서 전환) -->
+                    <div id="feedbackSubmitArea" style="margin-top: 10px; width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: center;">
+                        <button type="button" id="feedbackSubmitBtn" disabled style="width: 100%; padding: 12px; border-radius: 10px; border: none; background: #fff; font-size: 18px; font-weight: 800; cursor: pointer; opacity: 0.35; transition: opacity 0.2s; display: flex; align-items: center; justify-content: center; gap: 6px;">
+                            <i class="fa-solid fa-paper-plane" style="background: var(--grad-purple-blue); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"></i>
+                            <span style="background: var(--grad-purple-blue); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">피드백 제출하기</span>
+                        </button>
+                        <p id="feedbackDoneMsg" style="display:none; margin: 0; font-size: 16px; font-weight: 700; color: var(--brand-primary); text-align: center; width: 100%;">
+                            <i class="fa-solid fa-circle-check" style="margin-right: 4px;"></i>소중한 의견 감사해요!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 다시 계산하기 -->
+                <button type="button" class="reset-btn" id="resetBtn">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    <span>다시 계산하기</span>
+                </button>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- 계산 및 이벤트 스크립트 -->
+    <script>
+        // DOM Elements
+        const html = document.documentElement;
+        const bwToggle = document.getElementById('bwToggle');
+        const backBtn = document.getElementById('backBtn');
+        
+        // Form Fields
+        const disabilityRadios = document.getElementsByName('disability');
+        const hasLivingRadios = document.getElementsByName('hasLiving');
+        const memberCountContainer = document.getElementById('memberCountContainer');
+        const disabPayOptRadios = document.getElementsByName('disabPayOpt');
+        
+        const labelDisabPayLightYes = document.getElementById('labelDisabPayLightYes');
+        const labelDisabPayHeavyYes = document.getElementById('labelDisabPayHeavyYes');
+        
+        // STEP 3 — 감면 카드 (1개만 선택, 재클릭 시 해제)
+        const cardSMEYouth = document.getElementById('cardSMEYouth');
+        const cardDisabledReduction = document.getElementById('cardDisabledReduction');
+        let selectedReduction = null; // 'sme' | 'disabled' | null
+
+        function setReduction(type) {
+            if (selectedReduction === type) {
+                // 재클릭 → 해제
+                selectedReduction = null;
+            } else {
+                selectedReduction = type;
+            }
+            cardSMEYouth.classList.toggle('selected', selectedReduction === 'sme');
+            cardDisabledReduction.classList.toggle('selected', selectedReduction === 'disabled');
+            calculateSalary();
+        }
+
+        cardSMEYouth.addEventListener('click', () => setReduction('sme'));
+        cardDisabledReduction.addEventListener('click', () => setReduction('disabled'));
+        
+        const hourlyWageInput = document.getElementById('hourlyWage');
+        const dailyHoursInput = document.getElementById('dailyHours');
+        const weeklyDaysInput = document.getElementById('weeklyDays');
+        
+        const calcGrossVal = document.getElementById('calcGrossVal');
+        const calcNetVal = document.getElementById('calcNetVal');
+        const netSalaryInput = document.getElementById('netSalary');
+        
+        const wagePresetBtn = document.getElementById('wagePresetBtn');
+        const hoursWarningNotice = document.getElementById('hoursWarningNotice');
+        
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        
+        // Sections 복원 완료
+        const inputFormSection = document.getElementById('inputFormSection');
+        const resultSection = document.getElementById('resultSection');
+        
+        // Results Summary Grid
+        const summaryMember = document.getElementById('summaryMember');
+        const summaryDisability = document.getElementById('summaryDisability');
+        const summaryHasLiving = document.getElementById('summaryHasLiving');
+        const summaryNetSalary = document.getElementById('summaryNetSalary');
+        
+        // Main comparison result card
+        const mainResultCard = document.getElementById('mainResultCard');
+        const resultBadge = document.getElementById('resultBadge');
+        const resCardTitle = document.getElementById('resCardTitle');
+        const resWorkTitle = document.getElementById('resWorkTitle');
+        
+        const tableIdleLivingPay = document.getElementById('tableIdleLivingPay');
+        const tableIdleDisabRow = document.getElementById('tableIdleDisabRow');
+        const tableIdleDisabLabel = document.getElementById('tableIdleDisabLabel');
+        const tableIdleDisabPay = document.getElementById('tableIdleDisabPay');
+        const tableIdleTotal = document.getElementById('tableIdleTotal');
+        
+        const tableWorkSalary = document.getElementById('tableWorkSalary');
+        const tableWorkLivingPay = document.getElementById('tableWorkLivingPay');
+        const tableWorkDisabRow = document.getElementById('tableWorkDisabRow');
+        const tableWorkDisabLabel = document.getElementById('tableWorkDisabLabel');
+        const tableWorkDisabPay = document.getElementById('tableWorkDisabPay');
+        const tableReductionAmount = document.getElementById('tableReductionAmount');
+        const tableWorkTotal = document.getElementById('tableWorkTotal');
+        
+        const resHighlightBox = document.getElementById('resHighlightBox');
+        const resTotalNetProfit = document.getElementById('resTotalNetProfit');
+        
+        
+        // Recommendation
+        const recommendationCard = document.getElementById('recommendationCard');
+        const recommendText = document.getElementById('recommendText');
+        const recommendBtnRow = document.getElementById('recommendBtnRow');
+        
+        // Feedback
+        const feedbackNoBtn = document.getElementById('feedbackNoBtn');
+        const feedbackYesBtn = document.getElementById('feedbackYesBtn');
+        let currentLogId = null;
+
+        const FEATURE = 'calculator';
+
+        // CTA 클릭 트래킹
+        function trackCta(ctaKey) {
+            fetch('utils/tracker.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'cta_click', feature: FEATURE, cta: ctaKey })
+            }).catch(() => {});
+        }
+
+        // 페이지 방문 카운트
+        fetch('utils/tracker.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'visit', feature: FEATURE })
+        }).catch(() => {});
+
+        // ============================================================
+        // 2026 실수령 계산
+        // taxType: 'none'(간이계산식) | 'youth'(90%) | 'disabled'(70%)
+        // ============================================================
+        function floor10(v) { return Math.floor(v / 10) * 10; }
+
+        // 2026 간이세액표 공식 기반 소득세 계산 (소득세법 시행령 제189조)
+        // JSON 테이블 대신 공식으로 직접 계산 → 부양가족수 1~11명 정확 반영
+        function getIncomeTax(monthlyPay, dependents) {
+            dependents = Math.max(1, Math.min(Number(dependents) || 1, 11));
+            const annual = monthlyPay * 12;
+
+            // 근로소득공제
+            let labDed;
+            if (annual <= 5000000)        labDed = annual * 0.70;
+            else if (annual <= 15000000)  labDed = 3500000 + (annual - 5000000) * 0.40;
+            else if (annual <= 45000000)  labDed = 7500000 + (annual - 15000000) * 0.15;
+            else if (annual <= 100000000) labDed = 12000000 + (annual - 45000000) * 0.05;
+            else                          labDed = 14750000;
+
+            // 기본공제 (150만원 × 공제대상가족수)
+            const basicDed = 1500000 * dependents;
+
+            // 특별소득공제 등 (간이세액표 기준: 1명 / 2명 / 3명 이상 구분)
+            const d = dependents >= 3 ? 3 : dependents;
+            let specDed;
+            if (d === 1) {
+                if (annual <= 30000000)      specDed = 3100000 + annual * 0.04;
+                else if (annual <= 45000000) specDed = 3100000 + annual * 0.04 - (annual - 30000000) * 0.05;
+                else if (annual <= 70000000) specDed = 3100000 + annual * 0.015;
+                else                         specDed = 3100000 + annual * 0.005;
+            } else if (d === 2) {
+                if (annual <= 30000000)      specDed = 3600000 + annual * 0.04;
+                else if (annual <= 45000000) specDed = 3600000 + annual * 0.04 - (annual - 30000000) * 0.05;
+                else if (annual <= 70000000) specDed = 3600000 + annual * 0.02;
+                else                         specDed = 3600000 + annual * 0.01;
+            } else {
+                if (annual <= 30000000)      specDed = 5000000 + annual * 0.07;
+                else if (annual <= 40000000) specDed = 5000000 + annual * 0.07 - (annual - 30000000) * 0.05;
+                else if (annual <= 45000000) specDed = 5000000 + annual * 0.07 - (annual - 30000000) * 0.05 + (annual - 40000000) * 0.04;
+                else if (annual <= 70000000) specDed = 5000000 + annual * 0.05;
+                else                         specDed = 5000000 + annual * 0.03;
+            }
+
+            // 연금보험료공제 (2026 국민연금 근로자 부담 4.75%)
+            const pensionBase = Math.max(390000, Math.min(monthlyPay, 6370000));
+            const pensionDed = pensionBase * 0.0475 * 12;
+
+            // 과세표준
+            const taxBase = Math.max(0, (annual - labDed) - basicDed - specDed - pensionDed);
+
+            // 종합소득세율 (2026)
+            let tax;
+            if (taxBase <= 14000000)       tax = taxBase * 0.06;
+            else if (taxBase <= 50000000)  tax = 840000 + (taxBase - 14000000) * 0.15;
+            else if (taxBase <= 88000000)  tax = 6240000 + (taxBase - 50000000) * 0.24;
+            else if (taxBase <= 150000000) tax = 15360000 + (taxBase - 88000000) * 0.35;
+            else if (taxBase <= 300000000) tax = 37060000 + (taxBase - 150000000) * 0.38;
+            else if (taxBase <= 500000000) tax = 94060000 + (taxBase - 300000000) * 0.40;
+            else                           tax = 174060000 + (taxBase - 500000000) * 0.42;
+
+            // 근로소득세액공제
+            let credit = tax <= 1300000 ? tax * 0.55 : 715000 + (tax - 1300000) * 0.30;
+            let limit;
+            if (annual <= 33000000)      limit = 740000;
+            else if (annual <= 70000000) limit = Math.max(660000, 740000 - (annual - 33000000) * 0.008);
+            else                         limit = Math.max(500000, 660000 - (annual - 70000000) * 0.5);
+            credit = Math.min(credit, limit);
+
+            return Math.floor(Math.max(0, tax - credit) / 12 / 10) * 10;
+        }
+
+function calcNetPay(gross, taxType, taxFree, dependents) {
+            taxType = taxType || 'none';
+            taxFree = (taxFree !== undefined) ? taxFree : 200000; // 기본 비과세 20만원
+            dependents = Math.max(1, Math.min(Number(dependents) || 1, 11)); // 부양가족수 (1~11)
+            const taxable = Math.max(0, gross - taxFree);
+
+            const pension = taxable > 0 ? floor10(Math.max(390000, Math.min(taxable, 6370000)) * 0.0475) : 0;
+            const health = floor10(taxable * 0.03595);
+            const ltc = floor10(health * 0.1314);
+            const emp = floor10(taxable * 0.009);
+
+            // taxTable 기반 정확한 소득세 계산 (부양가족수 반영)
+            const originalIncomeTax = getIncomeTax(taxable, dependents);
+            const reductionRate = taxType === 'youth' ? 0.90 : taxType === 'disabled' ? 0.70 : 0;
+            const incTax = Math.floor(originalIncomeTax * (1 - reductionRate));
+
+            const locTax = floor10(incTax * 0.1);
+            const total = pension + health + ltc + emp + incTax + locTax;
+            return gross - total;
+        }
+
+        // 2026 생계기준액
+        const LIVING_CRITERIA = { 1: 820556, 2: 1343773, 3: 1714892, 4: 2078316, 5: 2418150 };
+        // 2026 장애수당/연금
+        const DISAB_PAY_VALUES = {
+            light: 60000,
+            heavy: 439700
+        };
+
+        // Theme Setup
+        const savedTheme = localStorage.getItem('theme') || '';
+        if (savedTheme) html.setAttribute('data-theme', savedTheme);
+
+        function toggleTheme(name) {
+            const cur = (html.getAttribute('data-theme') || '').split(' ').filter(Boolean);
+            const idx = cur.indexOf(name);
+            if (idx > -1) cur.splice(idx, 1); else cur.push(name);
+            const next = cur.join(' ');
+            next ? html.setAttribute('data-theme', next) : html.removeAttribute('data-theme');
+            localStorage.setItem('theme', next);
+        }
+
+        bwToggle.addEventListener('click', () => toggleTheme('bw'));
+
+        // 가구원 수 안내 토글
+        document.getElementById('memberHelpBtn').addEventListener('click', () => {
+            document.getElementById('memberHelpBox').classList.toggle('show');
+        });
+
+        // UI Card Sync Helpers
+        function syncCardStyles() {
+            // Radio Groups (buttons style)
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                const card = radio.closest('.radio-card');
+                if (card) {
+                    if (radio.checked) card.classList.add('selected');
+                    else card.classList.remove('selected');
+                }
+            });
+
+            // Radio Row Cards style
+            document.querySelectorAll('.radio-row-card input[type="radio"]').forEach(radio => {
+                const card = radio.closest('.radio-row-card');
+                if (card) {
+                    if (radio.checked) card.classList.add('selected');
+                    else card.classList.remove('selected');
+                }
+            });
+        }
+
+        // Event listeners for styling sync
+        document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(el => {
+            el.addEventListener('change', syncCardStyles);
+        });
+
+        // STEP 1 -> 장애정도 변경에 따른 장애급여 라디오 노출 분기 제어
+        disabilityRadios.forEach(radio => {
+            radio.addEventListener('change', () => {
+                const isHeavy = document.querySelector('input[name="disability"]:checked').value === 'heavy';
+                if (isHeavy) {
+                    labelDisabPayLightYes.style.display = 'none';
+                    labelDisabPayHeavyYes.style.display = 'flex';
+                    document.querySelector('input[name="disabPayOpt"][value="heavy_yes"]').checked = true;
+                } else {
+                    labelDisabPayLightYes.style.display = 'flex';
+                    labelDisabPayHeavyYes.style.display = 'none';
+                    document.querySelector('input[name="disabPayOpt"][value="light_yes"]').checked = true;
+                }
+                syncCardStyles();
+            });
+        });
+
+        // STEP 2 -> 생계급여 수급중일 때만 가구원 수 입력 필드 노출
+        hasLivingRadios.forEach(radio => {
+            radio.addEventListener('change', () => {
+                const val = document.querySelector('input[name="hasLiving"]:checked').value;
+                if (val === '1') {
+                    memberCountContainer.style.display = 'block';
+                } else {
+                    memberCountContainer.style.display = 'none';
+                }
+                calculateSalary();
+            });
+        });
+
+        // 가구원 수(부양가족수) 변경 시 세후 월급 재계산
+        document.getElementsByName('memberCount').forEach(radio => {
+            radio.addEventListener('change', calculateSalary);
+        });
+
+        // STEP 4 -> 시급/시간/일수에 따른 월급 자동 계산
+        function calculateSalary() {
+            const hourly = parseFloat(hourlyWageInput.value) || 0;
+            const hours = parseFloat(dailyHoursInput.value) || 0;
+            const days = parseFloat(weeklyDaysInput.value) || 0;
+
+            const weeklyHours = hours * days;
+            if (weeklyHours > 0 && weeklyHours < 15) {
+                hoursWarningNotice.style.display = 'block';
+            } else {
+                hoursWarningNotice.style.display = 'none';
+            }
+
+            // 세전 = 시급 * 하루시간 * 주근무일 * 4.345
+            const gross = Math.round(hourly * hours * days * 4.345);
+            calcGrossVal.textContent = gross.toLocaleString('ko-KR') + '원';
+
+            // 세후 = 2026 실수령 계산 (STEP 3 우대 조건 + 부양가족수 반영)
+            const taxType = selectedReduction === 'sme' ? 'youth' : selectedReduction === 'disabled' ? 'disabled' : 'none';
+            const memberChecked = document.querySelector('input[name="memberCount"]:checked');
+            const memberDep = memberChecked ? parseInt(memberChecked.value) : 1;
+            const net = calcNetPay(gross, taxType, undefined, memberDep);
+            calcNetVal.textContent = net.toLocaleString('ko-KR') + '원';
+
+            // 세후 직접수정 인풋에도 동기화
+            netSalaryInput.value = net;
+        }
+
+        [hourlyWageInput, dailyHoursInput, weeklyDaysInput].forEach(input => {
+            input.addEventListener('input', calculateSalary);
+        });
+
+        wagePresetBtn.addEventListener('click', () => {
+            hourlyWageInput.value = 10320;
+            calculateSalary();
+        });
+
+        // 소득인정액 계산 산식 (수급 기준, 일반 등록장애인 기준)
+        function calcIncomeRecognized(grossSalary) {
+            return Math.max(0, grossSalary - 200000) * 0.70;
+        }
+
+        // 결과 분석하기 버튼 클릭
+        analyzeBtn.addEventListener('click', () => {
+            // 입력값 취합
+            const disability = document.querySelector('input[name="disability"]:checked').value;
+            const hasLiving = parseInt(document.querySelector('input[name="hasLiving"]:checked').value);
+            const memberCount = hasLiving === 1 ? parseInt(document.querySelector('input[name="memberCount"]:checked').value) : 1;
+            
+            const disabPayOptVal = document.querySelector('input[name="disabPayOpt"]:checked').value;
+            const hasDisabPay = disabPayOptVal !== 'none' ? 1 : 0;
+            
+            const taxType = selectedReduction === 'sme' ? 'youth' : selectedReduction === 'disabled' ? 'disabled' : 'none';
+            const smeYouth = taxType === 'youth';
+            const disabledReduction = taxType === 'disabled';
+            
+            const hourly = parseFloat(hourlyWageInput.value) || 0;
+            const hours = parseFloat(dailyHoursInput.value) || 0;
+            const days = parseFloat(weeklyDaysInput.value) || 0;
+            const netSalary = parseInt(netSalaryInput.value) || 0;
+
+            if (hours <= 0 || days <= 0) {
+                alert('하루 근무시간과 일주일 근무일수를 입력해 주세요.');
+                return;
+            }
+
+            const grossSalary = Math.round(hourly * hours * days * 4.345);
+
+            // 1. 생계기준액
+            const rawCriteria = LIVING_CRITERIA[memberCount];
+            const simulatedCriteria = hasLiving === 1 ? rawCriteria : LIVING_CRITERIA[1];
+            
+            // 2. 소득인정액 계산
+            const incomeRecognized = Math.round(calcIncomeRecognized(grossSalary));
+            
+            // 3. 취업 후 생계급여 (생계급여 수급 중인 경우에만 계산)
+            const livingAfter = hasLiving === 1 ? Math.max(0, simulatedCriteria - incomeRecognized) : 0;
+            
+            // 4. 장애급여 가치
+            const disabPayAmount = hasDisabPay === 1 ? DISAB_PAY_VALUES[disability] : 0;
+
+            // 5. 일 안 할 때 생계급여 가치
+            const idleLivingPay = hasLiving === 1 ? simulatedCriteria : 0;
+
+            // 6. 총소득 시뮬레이션
+            const totalIdle = idleLivingPay + disabPayAmount;
+            const totalWork = netSalary + livingAfter + disabPayAmount;
+            const netProfit = totalWork - totalIdle;
+
+            // 결과 바인딩
+            summaryMember.textContent = `${memberCount}인 가구`;
+            summaryDisability.textContent = disability === 'heavy' ? '중증 장애' : '경증 장애';
+            summaryHasLiving.textContent = hasLiving === 1 ? '수급중' : '안 받음';
+            summaryNetSalary.textContent = netSalary.toLocaleString('ko-KR') + '원';
+
+            if (netProfit > 0) {
+                mainResultCard.className = "result-card blue-themed";
+                resultBadge.className = "result-badge-top";
+                resultBadge.textContent = "결과";
+            } else {
+                mainResultCard.className = "result-card pink-themed";
+                resultBadge.className = "result-badge-top pink";
+                resultBadge.textContent = "결과";
+            }
+
+            // [일을 안 할 때]
+            tableIdleLivingPay.textContent = idleLivingPay.toLocaleString('ko-KR') + '원';
+            if (hasDisabPay) {
+                tableIdleDisabRow.style.display = 'flex';
+                tableIdleDisabLabel.textContent = disability === 'heavy' ? '장애인연금' : '장애수당';
+                tableIdleDisabPay.textContent = disabPayAmount.toLocaleString('ko-KR') + '원';
+            } else {
+                tableIdleDisabRow.style.display = 'none';
+            }
+            tableIdleTotal.textContent = totalIdle.toLocaleString('ko-KR') + '원';
+
+            // [일을 할 때]
+            resWorkTitle.innerHTML = `<span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--grad-brand);color:#fff;font-size:14px;font-weight:800;padding:4px;flex-shrink:0;">B</span> 하루 ${hours}시간, 주 ${days}일 일하면`;
+            tableWorkSalary.textContent = netSalary.toLocaleString('ko-KR') + '원';
+            tableWorkLivingPay.textContent = livingAfter.toLocaleString('ko-KR') + '원';
+            if (hasDisabPay) {
+                tableWorkDisabRow.style.display = 'flex';
+                tableWorkDisabLabel.textContent = disability === 'heavy' ? '장애인연금' : '장애수당';
+                tableWorkDisabPay.textContent = disabPayAmount.toLocaleString('ko-KR') + '원';
+            } else {
+                tableWorkDisabRow.style.display = 'none';
+            }
+            
+            const reduction = Math.max(0, idleLivingPay - livingAfter);
+            tableReductionAmount.textContent = reduction.toLocaleString('ko-KR') + '원';
+            tableWorkTotal.textContent = totalWork.toLocaleString('ko-KR') + '원';
+            
+            // 최종 순이득 텍스트 (박스 없음, 텍스트 컬러만)
+            const amountEl = document.getElementById('resTotalNetProfitAmount');
+            resHighlightBox.style.background = '';
+            resHighlightBox.style.border = '';
+            resTotalNetProfit.style.color = 'var(--brand-primary)';
+            resTotalNetProfit.style['-webkit-text-fill-color'] = '';
+            if (netProfit >= 0) {
+                resTotalNetProfit.innerHTML = `매월 <span id="resTotalNetProfitAmount" style="background: var(--grad-pink-purple); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">${netProfit.toLocaleString('ko-KR')}원</span> 더 받아요`;
+            } else {
+                resTotalNetProfit.innerHTML = `매월 <span id="resTotalNetProfitAmount" style="background: var(--grad-pink-purple); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">${Math.abs(netProfit).toLocaleString('ko-KR')}원</span> 손해입니다`;
+            }
+
+
+            // 미수급 제도 신청 유도 분기 (인라인 컬러 제거 및 CSS 변수 바인딩)
+            const isLivingMisu = (hasLiving === 0);
+            const isDisabMisu = (hasDisabPay === 0);
+            
+            if (isLivingMisu || isDisabMisu) {
+                recommendationCard.style.display = 'block';
+                let recText = '';
+                let recBtnsHtml = '';
+                
+                if (isLivingMisu && isDisabMisu) {
+                    const disabLabel = disability === 'heavy' ? '장애인연금' : '장애수당';
+                    recText = `현재 <strong>생계급여</strong>와 <strong>${disabLabel}</strong>을 받고 있지 않으시네요. 지금 신청해 보세요.`;
+                    
+                    recBtnsHtml = `
+                        <a href="https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001132" target="_blank" class="btn-link" onclick="trackCta('cta_01')" style="display: block; width: 100%; text-align: center; background: var(--brand-primary); color: #fff; padding: 12px; border-radius: 8px; font-weight: 800; text-decoration: none; margin-bottom: 8px; font-size: 16px;">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> 생계급여 신청하기
+                        </a>
+                        <a href="https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003265" target="_blank" class="btn-link" onclick="trackCta('cta_02')" style="display: block; width: 100%; text-align: center; background: var(--brand-primary); color: #fff; padding: 12px; border-radius: 8px; font-weight: 800; text-decoration: none; font-size: 16px;">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> ${disabLabel} 신청하기
+                        </a>
+                    `;
+                } else if (isLivingMisu) {
+                    recText = `현재 <strong>생계급여</strong>를 받고 있지 않으시네요. 지금 신청해 보세요.`;
+                    recBtnsHtml = `
+                        <a href="https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001132" target="_blank" class="btn-link" style="display: block; width: 100%; text-align: center; background: var(--brand-primary); color: #fff; padding: 12px; border-radius: 8px; font-weight: 800; text-decoration: none; font-size: 16px;">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> 생계급여 신청하기
+                        </a>
+                    `;
+                } else if (isDisabMisu) {
+                    const disabLabel = disability === 'heavy' ? '장애인연금' : '장애수당';
+                    recText = `현재 <strong>${disabLabel}</strong>을 받고 있지 않으시네요. 지금 신청해 보세요.`;
+                    recBtnsHtml = `
+                        <a href="https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003265" target="_blank" class="btn-link" onclick="trackCta('cta_02')" style="display: block; width: 100%; text-align: center; background: var(--brand-primary); color: #fff; padding: 12px; border-radius: 8px; font-weight: 800; text-decoration: none; font-size: 16px;">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> ${disabLabel} 신청하기
+                        </a>
+                    `;
+                }
+
+                if (hasLiving === 0) {
+                    recText += `<p style="font-size: 16px; color: var(--text-muted); font-weight: 500; margin-top: 8px; line-height: 1.5;">혹시 가족과 함께 살아 가구 소득이 높아 수급에서 탈락하셨나요? 장애인 본인의 세대분리 가능 여부 등은 주민센터에서 상담받을 수 있습니다.</p>`;
+                }
+
+                recommendText.innerHTML = recText;
+                recommendBtnRow.innerHTML = recBtnsHtml;
+            } else {
+                recommendationCard.style.display = 'none';
+            }
+
+            // tracker API — 계산 사용 로그
+            fetch('utils/tracker.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    action: 'calc_use',
+                    feature: FEATURE,
+                    member_cnt: memberCount,
+                    disability: disability,
+                    has_living: hasLiving,
+                    has_disab_pay: hasDisabPay,
+                    tax_type: taxType,
+                    work_hours: hours,
+                    work_days: days,
+                    gross_salary: grossSalary,
+                    net_salary: netSalary,
+                    living_after: livingAfter,
+                    total_idle: totalIdle,
+                    total_work: totalWork,
+                    diff_amount: netProfit
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data && data.success) currentLogId = data.log_id;
+            })
+            .catch(() => {});
+
+            feedbackNoBtn.classList.remove('selected-yes', 'selected-no');
+            feedbackYesBtn.classList.remove('selected-yes', 'selected-no');
+            selectedFeedback = null;
+            feedbackSubmitBtn.style.display = 'flex';
+            feedbackSubmitBtn.disabled = true;
+            feedbackSubmitBtn.style.opacity = '0.35';
+            feedbackDoneMsg.style.display = 'none';
+
+            inputFormSection.style.display = 'none';
+            resultSection.style.display = 'flex';
+            backBtn.style.display = 'block';
+            
+            document.querySelector('.content').scrollTop = 0;
+        });
+
+        backBtn.addEventListener('click', () => {
+            inputFormSection.style.display = 'flex';
+            resultSection.style.display = 'none';
+            backBtn.style.display = 'none';
+            currentLogId = null;
+        });
+
+        resetBtn.addEventListener('click', () => {
+            inputFormSection.style.display = 'flex';
+            resultSection.style.display = 'none';
+            backBtn.style.display = 'none';
+            currentLogId = null;
+        });
+
+        let selectedFeedback = null;
+        const feedbackSubmitBtn = document.getElementById('feedbackSubmitBtn');
+        const feedbackDoneMsg = document.getElementById('feedbackDoneMsg');
+
+        function selectFeedback(type) {
+            selectedFeedback = type;
+            if (type === 'yes') {
+                feedbackYesBtn.classList.add('selected-yes');
+                feedbackYesBtn.classList.remove('selected-no');
+                feedbackNoBtn.classList.remove('selected-yes', 'selected-no');
+            } else {
+                feedbackNoBtn.classList.add('selected-no');
+                feedbackNoBtn.classList.remove('selected-yes');
+                feedbackYesBtn.classList.remove('selected-yes', 'selected-no');
+            }
+            feedbackSubmitBtn.disabled = false;
+            feedbackSubmitBtn.style.opacity = '1';
+        }
+
+        feedbackNoBtn.addEventListener('click', () => selectFeedback('no'));
+        feedbackYesBtn.addEventListener('click', () => selectFeedback('yes'));
+
+        feedbackSubmitBtn.addEventListener('click', () => {
+            if (!selectedFeedback) return;
+            fetch('utils/tracker.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'feedback', feature: FEATURE, log_id: currentLogId, feedback: selectedFeedback })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data && data.success) {
+                    feedbackSubmitBtn.style.display = 'none';
+                    feedbackDoneMsg.style.display = 'block';
+                }
+            })
+            .catch(err => console.error('Feedback API Error:', err));
+        });
+        
+        calculateSalary();
+        syncCardStyles();
+    </script>
+</body>
+
+</html>

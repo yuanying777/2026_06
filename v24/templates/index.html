@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>V24 장애인 전용 AI 복지 도우미</title>
+    <link rel="stylesheet" href="static/css/common.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- 스킵 네비게이션: 키보드/스위치 사용자가 Tab 첫 번째로 접근, Enter로 본문 바로 이동 -->
+    <a href="#mainContent" class="skip-nav">본문 바로가기</a>
+    <div class="app">
+        <!-- 상단 헤더 -->
+        <header class="app-header" role="banner">
+            <div class="header-left">
+                <img src="static/img/logo.png" alt="V24 장애인 전용 AI 복지 도우미 로고">
+                <span class="gov-24" aria-hidden="true">24</span>
+                <span class="header-sub">
+                    <span class="text-off"><?= $header_sub ?></span>
+                    <span class="text-on">장애인 AI 도우미</span>
+                </span>
+            </div>
+        </header>
+
+        <!-- 본문 -->
+        <main class="content" role="main" id="mainContent">
+            <!-- 인사 -->
+            <div class="greeting">
+                <div class="title grad-text-brand" aria-level="1" role="heading">안녕하세요 👋</div>
+                <div class="subtitle" aria-label="장애인 전용 꿀팁 정보들만 모아봤어요">
+                    <span class="text-off" aria-hidden="true">장애인 전용 꿀팁 정보들만 모아봤어요~!</span>
+                    <span class="text-on" aria-hidden="true">장애인 전용 꿀팁 정보들만<br>모아봤어요~!</span>
+                </div>
+            </div>
+
+            <!-- 인기 키워드 -->
+            <section aria-label="지금 많이 찾고 있는 키워드">
+                <div class="keywords-section">
+                    <div class="section-subtitle" aria-hidden="true">
+                        <i class="fa-solid fa-fire icon-grad-pink-purple" aria-hidden="true"></i>
+                        <span>지금 많이 찾고 있어요</span>
+                    </div>
+
+                    <div class="keywords-wrapper">
+                        <div class="keywords-row">
+                            <!-- 스크린리더용 실제 목록 (1벌만 읽힘) -->
+                            <ul class="marquee-track" role="list" aria-label="인기 키워드">
+                                <li class="keyword-pill job-pill" role="listitem" style="cursor:pointer;" onclick="location.href='calculator.php'">
+                                    <i class="fa-solid fa-calculator icon-grad-blue" aria-hidden="true"></i>
+                                    <span>수급 VS 취업 계산기</span>
+                                </li>
+                                <li class="keyword-pill education-pill" role="listitem">
+                                    <i class="fa-solid fa-graduation-cap icon-grad-purple" aria-hidden="true"></i>
+                                    <span>무료 직무교육</span>
+                                </li>
+                                <li class="keyword-pill welfare-pill" role="listitem">
+                                    <i class="fa-solid fa-briefcase icon-grad-brand" aria-hidden="true"></i>
+                                    <span>장애인 전용 구인 정보</span>
+                                </li>
+                                <!-- 무한 루프용 복제 — 스크린리더 제외 -->
+                                <li class="keyword-pill job-pill" aria-hidden="true" style="cursor:pointer;" onclick="location.href='calculator.php'">
+                                    <i class="fa-solid fa-calculator icon-grad-blue" aria-hidden="true"></i>
+                                    <span>수급 VS 취업 계산기</span>
+                                </li>
+                                <li class="keyword-pill education-pill" aria-hidden="true">
+                                    <i class="fa-solid fa-graduation-cap icon-grad-purple" aria-hidden="true"></i>
+                                    <span>무료 직무교육</span>
+                                </li>
+                                <li class="keyword-pill welfare-pill" aria-hidden="true">
+                                    <i class="fa-solid fa-briefcase icon-grad-brand" aria-hidden="true"></i>
+                                    <span>장애인 전용 구인 정보</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 입력창 -->
+            <div class="input-wrap" role="search" aria-label="복지 질문 검색">
+                <div class="input-box">
+                    <label for="chatInput" class="sr-only">질문을 입력하세요</label>
+                    <input type="text" class="chat-input" id="chatInput"
+                           placeholder="복지, 취업, 교육 등 무엇이든 물어보세요"
+                           aria-label="질문을 입력하세요"
+                           autocomplete="off" autocorrect="off" autocapitalize="off"
+                           enterkeyhint="send">
+                    <button type="button" id="sendBtn" class="send-icon-btn" aria-label="질문 전송">
+                        <i class="fa-solid fa-paper-plane icon-grad-brand" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- 하단 탭바 -->
+        <nav class="tab-bar" role="navigation" aria-label="접근성 설정">
+            <button class="lg-toggle" id="lgToggle" aria-label="큰글씨 모드로 전환" aria-pressed="false">
+                <i class="fa-solid fa-text-height icon-off" aria-hidden="true"></i>
+                <i class="fa-solid fa-font icon-on" aria-hidden="true"></i>
+                <span class="label-off">큰글씨</span>
+                <span class="label-on">보통 글씨</span>
+            </button>
+            <button class="bw-toggle" id="bwToggle" aria-label="고대비 모드로 전환" aria-pressed="false">
+                <i class="fa-solid fa-circle-half-stroke icon-off" aria-hidden="true"></i>
+                <i class="fa-solid fa-palette icon-on" aria-hidden="true"></i>
+                <span class="label-off">고대비</span>
+                <span class="label-on">컬러플</span>
+            </button>
+        </nav>
+    </div>
+    <script>
+        const html = document.documentElement;
+        const chatInput = document.getElementById('chatInput');
+        const lgToggle = document.getElementById('lgToggle');
+        const bwToggle = document.getElementById('bwToggle');
+
+        function isLg() {
+            return (html.getAttribute('data-theme') || '').split(' ').includes('lg');
+        }
+
+        function isBw() {
+            return (html.getAttribute('data-theme') || '').split(' ').includes('bw');
+        }
+
+        function updatePlaceholder() {
+            chatInput.placeholder = isLg() ? '무엇이든 물어보세요' : '복지, 취업, 교육 등 무엇이든 물어보세요';
+        }
+
+        function updateAriaPressed() {
+            lgToggle.setAttribute('aria-pressed', isLg() ? 'true' : 'false');
+            lgToggle.setAttribute('aria-label', isLg() ? '보통 글씨 모드로 전환' : '큰글씨 모드로 전환');
+            bwToggle.setAttribute('aria-pressed', isBw() ? 'true' : 'false');
+            bwToggle.setAttribute('aria-label', isBw() ? '컬러 모드로 전환' : '고대비 모드로 전환');
+        }
+
+        const saved = localStorage.getItem('theme') || '';
+        if (saved) html.setAttribute('data-theme', saved);
+        updatePlaceholder();
+        updateAriaPressed();
+
+        function toggleTheme(name) {
+            const cur = (html.getAttribute('data-theme') || '').split(' ').filter(Boolean);
+            const idx = cur.indexOf(name);
+            if (idx > -1) cur.splice(idx, 1); else cur.push(name);
+            const next = cur.join(' ');
+            next ? html.setAttribute('data-theme', next) : html.removeAttribute('data-theme');
+            localStorage.setItem('theme', next);
+            updatePlaceholder();
+            updateAriaPressed();
+        }
+
+        bwToggle.addEventListener('click', () => toggleTheme('bw'));
+        lgToggle.addEventListener('click', () => toggleTheme('lg'));
+
+        function goToChat() {
+            const text = chatInput.value.trim();
+            if (!text) return;
+            window.location.href = 'chat.php?q=' + encodeURIComponent(text);
+        }
+
+        // pointerdown: blur보다 먼저 실행 → 키보드 닫힘 애니메이션 없이 즉시 이동
+        document.getElementById('sendBtn').addEventListener('pointerdown', e => {
+            e.preventDefault();
+            goToChat();
+        });
+        chatInput.addEventListener('keydown', e => { if (e.key === 'Enter') goToChat(); });
+
+        const content = document.querySelector('.content');
+        const isMobile = window.matchMedia('(pointer: coarse)').matches;
+
+        if (isMobile) {
+            chatInput.addEventListener('focus', () => content.classList.add('keyboard-open'));
+            chatInput.addEventListener('blur', () => content.classList.remove('keyboard-open'));
+
+            if (window.visualViewport) {
+                window.visualViewport.addEventListener('resize', () => {
+                    const keyboardUp = window.visualViewport.height < window.innerHeight * 0.75;
+                    content.classList.toggle('keyboard-open', keyboardUp);
+                    // blur()는 iOS에서 키보드 애니메이션 중 오작동 유발 → 제거
+                });
+            }
+        }
+    </script>
+</body>
+
+</html>

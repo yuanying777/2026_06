@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>V24 AI 채팅</title>
+    <link rel="stylesheet" href="static/css/common.css?v=<?= filemtime(__DIR__ . '/../static/css/common.css') ?>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="static/js/chat-templates.js?v=<?= filemtime(__DIR__ . '/../static/js/chat-templates.js') ?>"></script>
+</head>
+
+<body>
+    <!-- 스킵 네비게이션: 키보드/스위치 사용자가 Tab 첫 번째로 접근, Enter로 본문 바로 이동 -->
+    <a href="#chatMessages" class="skip-nav">대화 내용 바로가기</a>
+    <div class="app">
+        <!-- 헤더 -->
+        <header class="app-header" role="banner">
+            <div class="header-left">
+                <img src="static/img/logo.png" alt="V24 장애인 전용 AI 복지 도우미 로고">
+                <span class="gov-24" aria-hidden="true">24</span>
+                <span class="header-sub"><?= $header_sub ?></span>
+            </div>
+        </header>
+
+        <!-- 채팅 메세지 영역 -->
+        <!-- aria-live="polite": AI 응답이 추가될 때 스크린리더가 자동으로 읽어줌 -->
+        <main class="chat-messages" id="chatMessages"
+              role="log"
+              aria-live="polite"
+              aria-label="대화 내용"
+              aria-relevant="additions">
+
+            <!-- AI 인사 -->
+            <div class="msg-row ai-row">
+                <i class="fa-solid fa-robot msg-avatar icon-grad-brand" aria-hidden="true"></i>
+                <div class="msg-bubble ai-bubble" role="article" aria-label="AI 답변">
+                    <span class="ai-text">안녕하세요! 복지, 취업, 교육 등 무엇이든 물어보세요.</span>
+                </div>
+            </div>
+
+            <?php if (!empty($initial_query)): ?>
+            <!-- 첫 질문 -->
+            <div class="msg-row user-row">
+                <div class="msg-bubble user-bubble" role="article" aria-label="내 질문"><?= htmlspecialchars($initial_query) ?></div>
+            </div>
+            <!-- AI 로딩 -->
+            <!-- aria-live="assertive": 로딩 시작/종료를 즉시 알림 -->
+            <div class="msg-row ai-row" id="typingRow" aria-live="assertive" aria-label="AI가 답변을 작성 중입니다">
+                <i class="fa-solid fa-robot msg-avatar icon-grad-brand" aria-hidden="true"></i>
+                <div class="msg-bubble ai-bubble">
+                    <div class="typing-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                </div>
+            </div>
+            <?php endif; ?>
+        </main>
+
+        <!-- 입력창 -->
+        <div class="chat-input-bar" role="search" aria-label="복지 질문 검색">
+            <div class="input-box">
+                <label for="chatInput" class="sr-only">질문을 입력하세요</label>
+                <input type="text" class="chat-input" id="chatInput"
+                       placeholder="복지, 취업, 교육 등 무엇이든 물어보세요"
+                       aria-label="질문을 입력하세요"
+                       autocomplete="off" autocorrect="off" autocapitalize="off"
+                       enterkeyhint="send">
+                <button type="button" id="sendBtn" class="send-icon-btn" aria-label="질문 전송">
+                    <i class="fa-solid fa-paper-plane icon-grad-brand" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- 하단 탭바 -->
+        <nav class="tab-bar" role="navigation" aria-label="접근성 설정">
+            <button class="lg-toggle" id="lgToggle" aria-label="큰글씨 모드로 전환" aria-pressed="false">
+                <i class="fa-solid fa-text-height icon-off" aria-hidden="true"></i>
+                <i class="fa-solid fa-font icon-on" aria-hidden="true"></i>
+                <span class="label-off">큰글씨</span>
+                <span class="label-on">보통 글씨</span>
+            </button>
+            <button class="bw-toggle" id="bwToggle" aria-label="고대비 모드로 전환" aria-pressed="false">
+                <i class="fa-solid fa-circle-half-stroke icon-off" aria-hidden="true"></i>
+                <i class="fa-solid fa-palette icon-on" aria-hidden="true"></i>
+                <span class="label-off">고대비</span>
+                <span class="label-on">컬러플</span>
+            </button>
+        </nav>
+    </div>
+
+    <script>
+        const html = document.documentElement;
+        const chatInput = document.getElementById('chatInput');
+        const chatMessages = document.getElementById('chatMessages');
+        const lgToggle = document.getElementById('lgToggle');
+        const bwToggle = document.getElementById('bwToggle');
+
+        /* 대화 히스토리 (멀티턴 컨텍스트) — 매 API 요청마다 전체 전송 */
+        const chatHistory = [];
+
+        /* 심리상담 카운터: 공감 상담 응답(counsel)이 나오면 +1,
+           상담이 아닌 응답이 나오면 0으로 리셋. 1회 이상이면 서버가 전문기관 유도. */
+        let counselTurn = 0;
+
+        const saved = localStorage.getItem('theme') || '';
+        if (saved) html.setAttribute('data-theme', saved);
+        updatePlaceholder();
+        updateAriaPressed();
+
+        function isLg() {
+            return (html.getAttribute('data-theme') || '').split(' ').includes('lg');
+        }
+
+        function isBw() {
+            return (html.getAttribute('data-theme') || '').split(' ').includes('bw');
+        }
+
+        function updatePlaceholder() {
+            chatInput.placeholder = isLg() ? '무엇이든 물어보세요' : '복지, 취업, 교육 등 무엇이든 물어보세요';
+        }
+
+        function updateAriaPressed() {
+            lgToggle.setAttribute('aria-pressed', isLg() ? 'true' : 'false');
+            lgToggle.setAttribute('aria-label', isLg() ? '보통 글씨 모드로 전환' : '큰글씨 모드로 전환');
+            bwToggle.setAttribute('aria-pressed', isBw() ? 'true' : 'false');
+            bwToggle.setAttribute('aria-label', isBw() ? '컬러 모드로 전환' : '고대비 모드로 전환');
+        }
+
+        function toggleTheme(name) {
+            const cur = (html.getAttribute('data-theme') || '').split(' ').filter(Boolean);
+            const idx = cur.indexOf(name);
+            if (idx > -1) cur.splice(idx, 1); else cur.push(name);
+            const next = cur.join(' ');
+            next ? html.setAttribute('data-theme', next) : html.removeAttribute('data-theme');
+            localStorage.setItem('theme', next);
+            updatePlaceholder();
+            updateAriaPressed();
+        }
+
+        document.getElementById('bwToggle').addEventListener('click', () => toggleTheme('bw'));
+        document.getElementById('lgToggle').addEventListener('click', () => toggleTheme('lg'));
+
+        function scrollToBottom() {
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        /* 유저 메시지 추가 */
+        function addUserMessage(text) {
+            const row = document.createElement('div');
+            row.className = 'msg-row user-row';
+            const bubble = document.createElement('div');
+            bubble.className = 'msg-bubble user-bubble';
+            bubble.setAttribute('role', 'article');
+            bubble.setAttribute('aria-label', '내 질문');
+            bubble.textContent = text;
+            row.appendChild(bubble);
+            chatMessages.appendChild(row);
+            scrollToBottom();
+        }
+
+        /* AI 텍스트 버블 추가 — 문단(빈 줄)마다 별도 버블 (채팅 느낌) */
+        function appendAiText(text) {
+            const paras = String(text).split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
+            if (!paras.length) return;
+            paras.forEach(p => {
+                const { row, bubble } = createAiRow();
+                bubble.setAttribute('role', 'article');
+                bubble.setAttribute('aria-label', 'AI 답변');
+                bubble.innerHTML = buildTextBubble(p);
+                chatMessages.appendChild(row);
+            });
+            scrollToBottom();
+        }
+
+        /* AI 카드 버블 추가 (단일 또는 카드 배열) */
+        function appendAiCards(cards) {
+            const list = Array.isArray(cards) ? cards : [cards];
+            const { row, bubble } = createAiRow();
+            if (list.length > 1) bubble.classList.add('cards');
+            bubble.setAttribute('role', 'list');
+            bubble.setAttribute('aria-label', 'AI 추천 목록');
+            bubble.innerHTML = list.map(buildCardBubble).join('');
+            chatMessages.appendChild(row);
+            scrollToBottom();
+        }
+
+        function showTyping() {
+            const row = document.createElement('div');
+            row.className = 'msg-row ai-row';
+            row.id = 'typingRow';
+            row.setAttribute('aria-live', 'assertive');
+            row.setAttribute('aria-label', 'AI가 답변을 작성 중입니다');
+            const avatar = document.createElement('i');
+            avatar.className = 'fa-solid fa-robot msg-avatar icon-grad-brand';
+            avatar.setAttribute('aria-hidden', 'true');
+            const bubble = document.createElement('div');
+            bubble.className = 'msg-bubble ai-bubble';
+            bubble.setAttribute('aria-hidden', 'true');
+            bubble.innerHTML = buildTypingDots();
+            row.appendChild(avatar);
+            row.appendChild(bubble);
+            chatMessages.appendChild(row);
+            scrollToBottom();
+        }
+
+        function hideTyping() {
+            const t = document.getElementById('typingRow');
+            if (t) t.remove();
+        }
+
+        /* ============================================================
+           [DEMO] 임시 응답 데이터 — 실제 API 연동 시 이 블록 전체 삭제
+           sendMessage 안의 handleDemo(text) → callApi(text) 로 교체
+           ============================================================ */
+        const DEMO = {
+            '안녕': {
+                type: 'text',
+                delay: 1200,
+                text: '안녕하세요! 저는 V24 AI 복지 도우미입니다.\n복지·취업·교육·주변 시설 등 장애인에게 필요한 정보를 안내해 드릴게요. 편하게 물어보세요.'
+            },
+            '계산기': {
+                type: 'text+btn',
+                delay: 1200,
+                text: '수급 VS 취업 계산기를 이용해 보세요.\n일을 시작하면 수급이 줄어들지, 실제로 얼마나 이득인지 직접 계산할 수 있어요.',
+                btn: { label: '계산기 사용', href: 'https://canvas.ivyro.net/v24/calculator' }
+            }
+        };
+
+        function handleDemo(text) {
+            const key  = Object.keys(DEMO).find(k => text.includes(k));
+            const data = key ? DEMO[key] : {
+                type: 'text', delay: 1000,
+                text: '죄송해요, 해당 내용은 아직 준비 중이에요. 😅\n다른 것을 물어봐 주세요!'
+            };
+
+            if (data.type === 'text') {
+                showTyping();
+                setTimeout(() => { hideTyping(); appendAiText(data.text); }, data.delay);
+                return;
+            }
+
+            if (data.type === 'text+btn') {
+                showTyping();
+                setTimeout(() => {
+                    hideTyping();
+                    const { row, bubble } = createAiRow();
+                    bubble.setAttribute('role', 'article');
+                    bubble.setAttribute('aria-label', 'AI 답변');
+                    bubble.innerHTML = buildTextBubble(data.text) +
+                        `<a class="bubble-btn" href="${data.btn.href}" target="_blank" rel="noopener" aria-label="${data.btn.label} (새 창 열림)"><span class="btn-text">${data.btn.label}</span></a>`;
+                    chatMessages.appendChild(row);
+                    scrollToBottom();
+                }, data.delay);
+                return;
+            }
+
+            if (data.type === 'process+cards') {
+                showTyping();
+                setTimeout(() => {
+                    hideTyping();
+                    // 프로세스 행: 버블 박스 없음
+                    const { row: pRow, bubble: pBubble } = createAiRow();
+                    pBubble.classList.add('naked');
+                    pBubble.innerHTML = buildProcessBubble(data.process);
+                    chatMessages.appendChild(pRow);
+                    scrollToBottom();
+                    animateProcess(pBubble, data.stepDelay, () => {
+                        // 모든 단계 완료 → 프로세스 행 fade-out + collapse 후 제거
+                        pRow.style.overflow   = 'hidden';
+                        pRow.style.maxHeight  = pRow.offsetHeight + 'px';
+                        pRow.style.transition = 'opacity 0.35s ease, max-height 0.4s ease';
+                        pRow.getBoundingClientRect(); // reflow 강제
+                        pRow.style.opacity   = '0';
+                        pRow.style.maxHeight = '0';
+                        setTimeout(() => {
+                            pRow.remove();
+                            appendAiText(data.intro);
+                            setTimeout(() => appendAiCards(data.cards), 200);
+                        }, 420);
+                    });
+                }, 600);
+            }
+        }
+        /* [DEMO END] */
+
+        /* ============================================================
+           부근 복지관 찾기 — GPS + 로컬 JSON DB(254곳) Haversine 거리계산
+           ============================================================ */
+        let welfareData = null;   // JSON 캐시 (1회만 로드)
+
+        async function loadWelfareData() {
+            if (welfareData) return welfareData;
+            const res = await fetch('db/welfare_centers.json');
+            welfareData = await res.json();
+            return welfareData;
+        }
+
+        /* 두 좌표 간 거리(km) — Haversine */
+        function haversineKm(lat1, lng1, lat2, lng2) {
+            const R = 6371, rad = Math.PI / 180;
+            const dLat = (lat2 - lat1) * rad, dLng = (lng2 - lng1) * rad;
+            const a = Math.sin(dLat / 2) ** 2 +
+                Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLng / 2) ** 2;
+            return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        }
+
+        /* 직업훈련 의도 판별 (취업 라우트보다 먼저 체크) */
+        function isJobTrainingQuery(text) {
+            return /직업훈련|직업재활|훈련과정|직무훈련|기술훈련|훈련.*장애인|장애인.*훈련/.test(text);
+        }
+
+        /* 취업/구직 의도 판별 */
+        function isJobQuery(text) {
+            return /취업|구직|일자리|취직|직장|채용|알바|아르바이트|돈\s*벌|일\s*하고\s*싶|일\s*찾|근무|고용|회사|업무|일하|직무|직종|직업|사무직|파트타임|시간제|단시간|재취업|인턴|계약직|정규직|이력서|면접|자격증|의무고용/.test(text);
+        }
+
+        /* 감정·심리 신호 판별 — 프롬프트 10번(감정 표현 → 심리상담사 모드)과 동일 의도.
+           감정이 감지되면 룰 단축경로(복지관/취업/데모)로 가로채지 않고 LLM 상담으로 직행한다.
+           예: "취업 때문에 너무 우울해" → 취업 키워드가 있어도 상담 우선. */
+        function isEmotionalQuery(text) {
+            return /우울|불안|외로|쓸쓸|슬프|슬퍼|눈물|울고\s*싶|괴로|힘들|지쳐|지쳤|지치|허무|공허|무기력|자존감|죽고\s*싶|사라지고\s*싶|불행|절망|좌절|상처|화가\s*나|분노|짜증|스트레스|답답|막막|두렵|무서워|버겁|서럽|비참/.test(text);
+        }
+
+        /* 브이드림 고정 링크 카드 (패턴3: 답변·제안은 LLM, 링크만 고정) */
+        const VDREAM_CARD = {
+            icon:  'fa-solid fa-briefcase',
+            title: '브이드림 취업',
+            meta:  '장애인 전문 구인구직',
+            label: '일자리 보기',
+            href:  'https://www.vdream.co.kr/'
+        };
+
+        /* KEAD 직업훈련 고정 링크 카드 */
+        const KEAD_CARD = {
+            icon:  'fa-solid fa-graduation-cap',
+            title: '직업훈련 과정',
+            meta:  '한국장애인고용공단',
+            label: '훈련과정 보기',
+            href:  'https://www.kead.or.kr/bbs/traininginfo/bbsPage.do?menuId=MENU2208'
+        };
+
+        /* "부근/근처 복지관 찾아줘" 의도 판별 */
+        function isWelfareNearbyQuery(text) {
+            const hasPlace  = /복지관|복지\s*센터|복지\s*시설/.test(text);
+            const hasIntent = /근처|주변|부근|가까|가깝|찾아|찾을|어디|동네/.test(text);
+            return hasPlace && hasIntent;
+        }
+
+        /* 거리 표기: 1km 미만은 m, 이상은 소수1자리 km */
+        function fmtDist(km) {
+            return km < 1 ? `${Math.round(km * 1000)}m` : `${km.toFixed(1)}km`;
+        }
+
+        /* 메인: GPS 위치 → 가까운 복지관 3곳 카드 */
+        function findNearbyWelfareCenters(_isRetry) {
+            if (!navigator.geolocation) {
+                appendAiText('이 브라우저에서는 위치 확인이 지원되지 않아요. 죄송해요.');
+                return;
+            }
+            showTyping();
+
+            const successHandler = async (pos) => {
+                hideTyping();
+                const { latitude, longitude } = pos.coords;
+                let data;
+                try {
+                    data = await loadWelfareData();
+                } catch (e) {
+                    appendAiText('복지관 정보를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.');
+                    return;
+                }
+                const top3 = data
+                    .map(c => ({ c, dist: haversineKm(latitude, longitude, c.lat, c.lng) }))
+                    .sort((a, b) => a.dist - b.dist)
+                    .slice(0, 3);
+
+                runProcessThen(
+                    ['현재 위치를 확인했어요', '가까운 복지관을 계산합니다', '결과를 정리합니다'],
+                    () => {
+                        appendAiText('현재 위치에서 가장 가까운 장애인 복지관 3곳이에요.');
+                        const cards = top3.map(({ c, dist }) => ({
+                            icon: { fa: 'fa-solid fa-location-dot' },
+                            title: c.name,
+                            meta: fmtDist(dist),
+                            metaAccent: true,
+                            href: c.homepage || c.map_url,
+                            action: { label: '길찾기', href: c.map_url }
+                        }));
+                        setTimeout(() => appendAiCards(cards), 200);
+                    }
+                );
+                chatHistory.push({ role: 'model', text: '가까운 복지관 3곳을 안내했습니다.' });
+            };
+
+            // err.code → 1: PERMISSION_DENIED, 2: POSITION_UNAVAILABLE, 3: TIMEOUT
+            const errorHandler = (err) => {
+                hideTyping();   // 모든 분기 공통: 로딩 스피너부터 제거 (중복 방지)
+
+                if (err.code === 1) {
+                    // 권한 거부 — iOS는 시스템 위치 OFF도 이 코드로 올 수 있음
+                    appendLocationDeniedBubble();
+                    return;
+                }
+                if (err.code === 2) {
+                    // 위치 서비스(GPS) 자체가 꺼져 좌표를 못 받음
+                    appendAiText('기기의 위치 서비스(GPS)가 꺼져 있어요.\n기기 설정에서 GPS 위치를 켜고 다시 시도해 주세요.');
+                    return;
+                }
+                if (err.code === 3 && !_isRetry && navigator.permissions) {
+                    // 타임아웃: 권한 다이얼로그 응답이 늦었을 수 있음 → 권한 확인 후 1회 자동 재시도
+                    navigator.permissions.query({ name: 'geolocation' }).then(perm => {
+                        if (perm.state === 'granted') {
+                            findNearbyWelfareCenters(true);   // 재시도(내부에서 showTyping 재호출)
+                        } else {
+                            appendLocationDeniedBubble();     // prompt/denied → 권한 안내 버튼
+                        }
+                    }).catch(() => {
+                        appendAiText('위치 확인에 실패했어요. 다시 한 번 시도해 주세요.');
+                    });
+                    return;
+                }
+                // 재시도까지 실패했거나 permissions API 미지원(구형 iOS 등)
+                appendAiText('위치 확인에 실패했어요. 다시 한 번 시도해 주세요.');
+            };
+
+            navigator.geolocation.getCurrentPosition(
+                successHandler,
+                errorHandler,
+                { enableHighAccuracy: false, timeout: 20000, maximumAge: 60000 }
+            );
+        }
+
+        /* 대기 중인 링크 카드 (confirm flow) */
+        let pendingCards = null;
+        /* 대기 중인 커스텀 동작 — '네' 클릭 시 실행 (예: GPS 복지관 찾기) */
+        let pendingAction = null;
+
+        /* 범용 제안 버블: 텍스트 + [네/아니오]. '네'를 누르면 onYes() 실행.
+           링크 카드가 아니라 동작(GPS 등)을 제안→네로 게이팅할 때 사용. */
+        function showSuggestBubble(suggestText, onYes, yesLabel, noLabel) {
+            yesLabel = yesLabel || '네';
+            noLabel  = noLabel  || '아니요';
+            const { row, bubble } = createAiRow();
+            bubble.setAttribute('role', 'article');
+            bubble.setAttribute('aria-label', 'AI 제안');
+            bubble.innerHTML =
+                buildTextBubble(suggestText) +
+                `<div class="confirm-btns" role="group" aria-label="선택">` +
+                    `<button type="button" class="confirm-btn confirm-yes" data-label="${escHtml(yesLabel)}" aria-label="${escHtml(yesLabel)}">${escHtml(yesLabel)}</button>` +
+                    `<button type="button" class="confirm-btn confirm-no"  data-label="${escHtml(noLabel)}"  aria-label="${escHtml(noLabel)}">${escHtml(noLabel)}</button>` +
+                `</div>`;
+            chatMessages.appendChild(row);
+            scrollToBottom();
+            pendingCards  = null;
+            pendingAction = onYes;
+        }
+
+        /* 카드 배열을 appendAiCards 형식으로 변환 */
+        function toCardOpts(raw) {
+            return raw.map(c => ({
+                icon:   c.icon ? { fa: c.icon } : undefined,
+                title:  c.title,
+                meta:   c.meta || '',
+                action: { label: c.label, href: c.href }
+            }));
+        }
+
+        /* 본문 텍스트 + 링크 렌더
+           링크가 있으면 = 최종 답변: 마지막 말풍선 안에 텍스트 + 인라인 링크 합체 */
+        function renderReplyAndCards(data) {
+            const cards = Array.isArray(data.cards) ? data.cards : [];
+            if (!cards.length) {
+                if (data.reply) appendAiText(data.reply);
+                return;
+            }
+            // 문단 분리: 마지막 문단 + 링크가 한 말풍선
+            const paras = String(data.reply || '').split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
+            const lastText = paras.pop() || '요청하신 정보를 찾았어요.';
+            if (paras.length) appendAiText(paras.join('\n\n'));
+
+            const { row, bubble } = createAiRow();
+            bubble.setAttribute('role', 'article');
+            bubble.setAttribute('aria-label', 'AI 답변');
+            bubble.innerHTML = buildTextBubble(lastText) +
+                toCardOpts(cards.slice(0, 1)).map(buildInlineCard).join('');
+            chatMessages.appendChild(row);
+            scrollToBottom();
+        }
+
+        /* 공감 버블 + 제안 버블(Yes/No 버튼 포함) 렌더 */
+        function renderConfirmBubbles(data) {
+            // 첫 번째 버블: 공감
+            appendAiText(data.reply);
+
+            // 두 번째 버블: 제안 + 버튼
+            setTimeout(() => {
+                const yesLabel = escHtml(data.confirm_yes || '좋아요');
+                const noLabel  = escHtml(data.confirm_no  || '괜찮아요');
+                const { row, bubble } = createAiRow();
+                bubble.setAttribute('role', 'article');
+                bubble.setAttribute('aria-label', 'AI 제안');
+                bubble.innerHTML =
+                    buildTextBubble(data.suggest) +
+                    `<div class="confirm-btns" role="group" aria-label="선택">` +
+                        `<button type="button" class="confirm-btn confirm-yes" data-label="${yesLabel}" aria-label="${yesLabel}">${yesLabel}</button>` +
+                        `<button type="button" class="confirm-btn confirm-no"  data-label="${noLabel}"  aria-label="${noLabel}">${noLabel}</button>` +
+                    `</div>`;
+                chatMessages.appendChild(row);
+                scrollToBottom();
+                pendingCards = Array.isArray(data.cards) ? data.cards : [];
+            }, 400);
+        }
+
+        /* 위치 권한 거부 시: [권한 켜기] / [필요 없어요] 버튼 포함 버블 */
+        function appendLocationDeniedBubble() {
+            const { row, bubble } = createAiRow();
+            bubble.innerHTML =
+                buildTextBubble('위치 권한을 수락해야 현재 위치에서 가장 가까운 복지관을 추천해드릴 수 있어요.') +
+                `<div class="confirm-btns" role="group" aria-label="선택">` +
+                    `<button type="button" class="confirm-btn confirm-yes" data-loc-action="request" aria-label="권한 켜기">권한 켜기</button>` +
+                    `<button type="button" class="confirm-btn confirm-no"  data-loc-action="dismiss" aria-label="필요 없어요">필요 없어요</button>` +
+                `</div>`;
+            chatMessages.appendChild(row);
+            scrollToBottom();
+        }
+
+        /* 위치 권한 버튼 클릭 처리 */
+        function handleLocActionClick(target) {
+            const btn = target.closest('[data-loc-action]');
+            if (!btn) return;
+            const action = btn.dataset.locAction;
+            const btnsEl = btn.closest('.confirm-btns');
+            if (btnsEl) btnsEl.remove();
+            if (action === 'request') {
+                addUserMessage('권한 켜기');
+                if (navigator.permissions) {
+                    navigator.permissions.query({ name: 'geolocation' }).then(perm => {
+                        if (perm.state === 'denied') {
+                            // 브라우저 정책상 JS로 재요청 불가 → 수동 설정 안내
+                            appendAiText('주소창 왼쪽 자물쇠(🔒) 아이콘을 클릭해서 위치 권한을 허용으로 변경해 주세요.');
+                        } else {
+                            // prompt(첫 요청) 또는 granted → 바로 시도
+                            findNearbyWelfareCenters();
+                        }
+                    }).catch(() => findNearbyWelfareCenters());
+                } else {
+                    findNearbyWelfareCenters();
+                }
+            } else {
+                addUserMessage('필요 없어요');
+                appendAiText('알겠어요! 다른 것이 필요하시면 언제든지 물어보세요.');
+            }
+        }
+
+        /* 확인 버튼 클릭 처리 */
+        function handleConfirmClick(target) {
+            const btn = target.closest('.confirm-btn');
+            if (!btn) return;
+            if (btn.dataset.locAction) return;  // 위치 버튼은 handleLocActionClick 처리
+            const isYes = btn.classList.contains('confirm-yes');
+            const label = btn.dataset.label || (isYes ? '좋아요' : '괜찮아요');
+
+            // 버튼 제거 + 선택한 답을 유저 말풍선으로 표시
+            const btnsEl = btn.closest('.confirm-btns');
+            if (btnsEl) btnsEl.remove();
+            addUserMessage(label);
+
+            if (isYes) {
+                if (pendingAction) {
+                    // 커스텀 동작 제안(예: GPS 복지관 찾기) → 네: 그 동작 실행
+                    const act = pendingAction;
+                    pendingAction = null;
+                    chatHistory.push({ role: 'user', text: label });
+                    act();
+                } else if (pendingCards && pendingCards.length) {
+                    // 이미 준비된 카드: 프로세스 애니메이션 후 텍스트+링크 말풍선
+                    chatHistory.push({ role: 'user', text: label });
+                    const cards = pendingCards;
+                    runProcessThen(['관련 정보를 검색합니다', '내용을 정리합니다'],
+                        () => renderReplyAndCards({ reply: '요청하신 정보를 찾았어요.', cards }));
+                } else {
+                    // 카드가 없으면 검색이 필요 → API 재호출 (카드 강제)
+                    callApi(label, { forceCard: true });
+                }
+            } else {
+                chatHistory.push({ role: 'user', text: label });
+                const msg = '알겠어요. 언제든 필요하면 말씀해 주세요!';
+                chatHistory.push({ role: 'model', text: msg });
+                appendAiText(msg);
+            }
+            pendingCards  = null;
+            pendingAction = null;
+        }
+
+        /* 프로세스 애니메이션 표시 후 콜백 실행 */
+        function runProcessThen(steps, cb) {
+            const { row, bubble } = createAiRow();
+            bubble.classList.add('naked');
+            bubble.innerHTML = buildProcessBubble(steps);
+            chatMessages.appendChild(row);
+            scrollToBottom();
+            animateProcess(bubble, 900, () => {
+                row.style.overflow   = 'hidden';
+                row.style.maxHeight  = row.offsetHeight + 'px';
+                row.style.transition = 'opacity 0.35s ease, max-height 0.4s ease';
+                row.getBoundingClientRect();
+                row.style.opacity   = '0';
+                row.style.maxHeight = '0';
+                setTimeout(() => { row.remove(); cb(); }, 420);
+            });
+        }
+
+        async function callApi(text, opts) {
+            chatHistory.push({ role: 'user', text });
+            showTyping();
+
+            try {
+                const res = await fetch('utils/gemini.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        history: chatHistory,
+                        force_card: !!(opts && opts.forceCard),
+                        counsel_turn: counselTurn,  // 지금까지 누적된 공감 상담 턴 수
+                        pin_card: (opts && opts.pinCard) ? opts.pinCard : null  // 고정 링크(룰형)
+                    })
+                });
+                const data = await res.json();
+                hideTyping();
+
+                if (!data.success) {
+                    appendAiText('잠시 연결이 불안정해요. 조금 뒤에 다시 말씀해 주시겠어요?');
+                    return;
+                }
+
+                // 상담 카운터 갱신: 공감 상담 응답이면 +1, 아니면 리셋
+                counselTurn = data.counsel ? counselTurn + 1 : 0;
+
+                // 공감(reply) + 제안(suggest) 모두 히스토리에 저장
+                // → 긍정 클릭 후 폴백 카드의 키워드 매칭·검색어에 제안 문맥 사용됨
+                const modelText = [data.reply, data.suggest].filter(Boolean).join('\n\n');
+                if (modelText) chatHistory.push({ role: 'model', text: modelText });
+
+                const steps = Array.isArray(data.process) ? data.process : [];
+                const doRender = () => {
+                    if (data.show_confirm && data.suggest) {
+                        renderConfirmBubbles(data);
+                    } else {
+                        renderReplyAndCards(data);
+                    }
+                };
+                if (steps.length > 0) {
+                    runProcessThen(steps, doRender);
+                } else {
+                    doRender();
+                }
+            } catch (e) {
+                hideTyping();
+                appendAiText('네트워크 오류가 발생했어요. 잠시 후 다시 시도해 주세요.');
+            }
+        }
+
+        /* ============================================================
+           룰 핸들러 — 각 상황의 처리. 추가/삭제는 아래 ROUTES 배열만 수정.
+           ============================================================ */
+        function handleEmotion(text) {
+            // 상담은 LLM. callApi가 히스토리 push + counsel 카운터를 관리한다.
+            callApi(text);
+        }
+        function handleWelfare(text) {
+            counselTurn = 0;   // 하드룰 카드로 전환 = 상담 종료
+            chatHistory.push({ role: 'user', text });
+            // G3: 링크 카드는 제안→네 뒤에만. GPS 즉시 실행 대신 먼저 제안한다.
+            showSuggestBubble('가까운 복지관을 찾아드릴까요?', findNearbyWelfareCenters);
+        }
+        function handleJobTraining(text) {
+            counselTurn = 0;
+            callApi(text, { pinCard: KEAD_CARD });
+        }
+        function handleJob(text) {
+            counselTurn = 0;
+            // G2 패턴3: 답변·제안은 LLM이 자연스럽게, 링크는 브이드림으로 고정.
+            callApi(text, { pinCard: VDREAM_CARD });   // callApi가 히스토리 push
+        }
+        function isDemoQuery(text) {
+            return Object.keys(DEMO).some(k => text.includes(k));
+        }
+        function handleDemoRoute(text) {
+            counselTurn = 0;
+            // 데모 응답도 맥락 유지를 위해 히스토리에 요약 기록
+            const d = DEMO[Object.keys(DEMO).find(k => text.includes(k))];
+            chatHistory.push({ role: 'user', text });
+            chatHistory.push({ role: 'model', text: d.text || d.intro || '' });
+            handleDemo(text);
+        }
+
+        /* ─── 라우트 테이블 ──────────────────────────────────────────
+           메시지 처리 우선순위 = 배열 순서. 첫 번째로 match하는 라우트가 처리.
+           ▷ 룰 상황 추가: { name, match, handle } 객체 한 줄 추가
+           ▷ 룰 상황 삭제: 해당 줄 삭제
+           ▷ 우선순위 변경: 배열 순서 조정
+           어느 것도 match 안 하면 기본값으로 LLM(callApi) 처리. */
+        const ROUTES = [
+            { name: 'emotion',   match: isEmotionalQuery,     handle: handleEmotion },
+            { name: 'welfare',   match: isWelfareNearbyQuery, handle: handleWelfare },
+            { name: 'training',  match: isJobTrainingQuery,   handle: handleJobTraining },
+            { name: 'job',       match: isJobQuery,           handle: handleJob },
+            { name: 'demo',      match: isDemoQuery,          handle: handleDemoRoute },
+        ];
+
+        function routeMessage(text) {
+            const route = ROUTES.find(r => r.match(text));
+            if (route) route.handle(text);
+            else callApi(text);   // 기본값: LLM
+        }
+
+        function sendMessage() {
+            const text = chatInput.value.trim();
+            if (!text) return;
+            chatInput.value = '';
+
+            /* 확인 버튼(Yes/No)이 떠 있는데 클릭 대신 직접 입력한 경우:
+               죽은 버튼과 대기 중인 카드를 정리한다. 모델이 히스토리 문맥으로
+               이어받으므로 "좋아요" 등을 쳐도 대화가 자연스럽게 진행된다. */
+            const pendingBtns = chatMessages.querySelector('.confirm-btns');
+            if (pendingBtns) {
+                pendingBtns.remove();
+                pendingCards  = null;
+                pendingAction = null;
+            }
+
+            addUserMessage(text);
+            routeMessage(text);
+        }
+
+        document.getElementById('sendBtn').addEventListener('click', sendMessage);
+        /* isComposing 체크: 한글 IME 조합 중 Enter로 인한 이중 전송 방지 */
+        chatInput.addEventListener('keydown', e => {
+            if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) sendMessage();
+        });
+
+        /* 카드 전체 클릭 → data-href 로 이동 (길찾기 버튼 클릭은 제외) */
+        function openClickableCard(target) {
+            if (target.closest('.card-btn')) return;        // 길찾기 버튼은 자체 링크로
+            const card = target.closest('.card-clickable');
+            if (card && card.dataset.href) {
+                window.open(card.dataset.href, '_blank', 'noopener');
+            }
+        }
+        chatMessages.addEventListener('click', e => {
+            openClickableCard(e.target);
+            handleConfirmClick(e.target);
+            handleLocActionClick(e.target);
+        });
+        chatMessages.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                if (e.target.classList && e.target.classList.contains('card-clickable')) {
+                    e.preventDefault();
+                    openClickableCard(e.target);
+                }
+            }
+        });
+
+        /* 초기 쿼리 자동 응답 (index → chat 이동 시) */
+        const initialQuery = <?= json_encode($initial_query ?? '', JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>;
+        if (initialQuery) {
+            setTimeout(() => {
+                hideTyping();
+                routeMessage(initialQuery);
+            }, 300);
+        }
+
+        /* 모바일 키보드 올라올 때 최신 메세지 유지 */
+        const isMobile = window.matchMedia('(pointer: coarse)').matches;
+        if (isMobile && window.visualViewport) {
+            window.visualViewport.addEventListener('resize', scrollToBottom);
+        }
+
+        scrollToBottom();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio AI | Reimagining Web Design</title>
+    <meta name="description" content="Stunning design. Blazing performance. Built by AI, refined by experts. This is web design, wildly reimagined.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- HLS.js -->
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ["'Instrument Serif'", "serif"],
+                        body: ["'Barlow'", "sans-serif"],
+                    },
+                    colors: {
+                        background: 'hsl(var(--background))',
+                        foreground: 'hsl(var(--foreground))',
+                        primary: {
+                            DEFAULT: 'hsl(var(--primary))',
+                            foreground: 'hsl(var(--primary-foreground))',
+                        },
+                        secondary: {
+                            DEFAULT: 'hsl(var(--secondary))',
+                            foreground: 'hsl(var(--secondary-foreground))',
+                        },
+                        muted: {
+                            DEFAULT: 'hsl(var(--muted))',
+                            foreground: 'hsl(var(--muted-foreground))',
+                        },
+                        accent: {
+                            DEFAULT: 'hsl(var(--accent))',
+                            foreground: 'hsl(var(--accent-foreground))',
+                        },
+                        border: 'hsl(var(--border))',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --background: 0 0% 0%; 
+            --foreground: 0 0% 100%;
+            --card: 213 45% 62%;
+            --card-foreground: 0 0% 100%;
+            --primary: 0 0% 100%;
+            --primary-foreground: 213 45% 67%;
+            --secondary: 213 45% 72%;
+            --secondary-foreground: 0 0% 100%;
+            --muted: 213 35% 60%;
+            --muted-foreground: 0 0% 100% / 0.7;
+            --accent: 213 45% 72%;
+            --accent-foreground: 0 0% 100%;
+            --destructive: 0 84.2% 60.2%;
+            --border: 0 0% 100% / 0.2;
+            --input: 0 0% 100% / 0.2;
+            --ring: 0 0% 100% / 0.3;
+            --radius: 9999px;
+            --glass-bg: rgba(255, 255, 255, 0.12);
+            --glass-border: rgba(255, 255, 255, 0.25);
+            --glass-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+            --glass-blur: 16px;
+        }
+
+        @layer components {
+            .liquid-glass {
+                background: rgba(255, 255, 255, 0.01);
+                background-blend-mode: luminosity;
+                backdrop-filter: blur(4px);
+                -webkit-backdrop-filter: blur(4px);
+                border: none;
+                box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+                position: relative;
+                overflow: hidden;
+            }
+            .liquid-glass::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                border-radius: inherit;
+                padding: 1.4px;
+                background: linear-gradient(
+                    180deg,
+                    rgba(255, 255, 255, 0.45) 0%,
+                    rgba(255, 255, 255, 0.15) 20%,
+                    rgba(255, 255, 255, 0) 40%,
+                    rgba(255, 255, 255, 0) 60%,
+                    rgba(255, 255, 255, 0.15) 80%,
+                    rgba(255, 255, 255, 0.45) 100%
+                );
+                -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+                -webkit-mask-composite: xor;
+                mask-composite: exclude;
+                pointer-events: none;
+            }
+
+            .liquid-glass-strong {
+                background: rgba(255, 255, 255, 0.01);
+                background-blend-mode: luminosity;
+                backdrop-filter: blur(50px);
+                -webkit-backdrop-filter: blur(50px);
+                border: none;
+                box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.05),
+                    inset 0 1px 1px rgba(255, 255, 255, 0.15);
+                position: relative;
+                overflow: hidden;
+            }
+            .liquid-glass-strong::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                border-radius: inherit;
+                padding: 1.4px;
+                background: linear-gradient(
+                    180deg,
+                    rgba(255, 255, 255, 0.5) 0%,
+                    rgba(255, 255, 255, 0.2) 20%,
+                    rgba(255, 255, 255, 0) 40%,
+                    rgba(255, 255, 255, 0) 60%,
+                    rgba(255, 255, 255, 0.2) 80%,
+                    rgba(255, 255, 255, 0.5) 100%
+                );
+                -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+                -webkit-mask-composite: xor;
+                mask-composite: exclude;
+                pointer-events: none;
+            }
+        }
+
+        body {
+            background-color: black;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Custom Blur Animation for BlurText */
+        @keyframes blurFadeIn {
+            0% { filter: blur(10px); opacity: 0; transform: translateY(50px); }
+            50% { filter: blur(5px); opacity: 0.5; transform: translateY(-5px); }
+            100% { filter: blur(0px); opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-blur-text span {
+            display: inline-block;
+            opacity: 0;
+            animation: blurFadeIn 0.7s forwards;
+        }
+
+        /* Gradient Fades for Video Backgrounds */
+        .video-overlay-bottom {
+            background: linear-gradient(to bottom, transparent, black);
+        }
+        .video-overlay-top {
+            background: linear-gradient(to top, transparent, black);
+        }
+
+        /* Hide scrollbar but keep functionality */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+        body {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="font-body font-light">
+
+    <!-- Navbar -->
+    <nav class="fixed top-4 left-0 right-0 z-50 px-8 lg:px-16 py-3 flex items-center justify-between">
+        <!-- Logo -->
+        <div class="flex items-center gap-6">
+            <div class="h-12 w-auto flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 132" fill="none" class="h-10 w-auto">
+                    <path d="M23 12 A 11.7 11.7 0 1 0 27 28 L 37 16 A 11.7 11.7 0 1 1 41 32" stroke="#ffffff" stroke-width="7.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <path d="M78 22 L83 22 M98 22 L227 22 L227 92 Q227 122 197 122 L15 122 L15 72" stroke="#ffffff" stroke-width="7.5" fill="none" stroke-linecap="round" stroke-linejoin="miter"></path>
+                </svg>
+            </div>
+            <div class="w-[1.5px] h-10 bg-white/30 rounded-full"></div>
+            <div class="flex flex-col -space-y-1">
+                <span class="text-[1.2rem] font-black tracking-tighter text-white leading-tight uppercase font-body">Able</span>
+                <span class="text-[1.2rem] font-black tracking-tighter text-white leading-tight uppercase font-body">Canvas</span>
+            </div>
+        </div>
+
+        <!-- Links (Desktop) -->
+        <div class="hidden md:flex items-center gap-1 liquid-glass rounded-full px-1.5 py-1">
+            <a href="#home" class="px-4 py-2 text-sm font-medium text-foreground/90 hover:text-white transition-colors">Home</a>
+            <a href="#services" class="px-4 py-2 text-sm font-medium text-foreground/90 hover:text-white transition-colors">Vision</a>
+            <a href="#work" class="px-4 py-2 text-sm font-medium text-foreground/90 hover:text-white transition-colors">Art</a>
+            <a href="#process" class="px-4 py-2 text-sm font-medium text-foreground/90 hover:text-white transition-colors">Technology</a>
+            <a href="#pricing" class="px-4 py-2 text-sm font-medium text-foreground/90 hover:text-white transition-colors">Join</a>
+        </div>
+
+        <!-- CTA -->
+        <button class="bg-white text-black rounded-full px-6 py-2.5 text-sm font-bold flex items-center gap-2 hover:bg-white/90 transition-all shadow-lg shadow-white/10">
+            Contact Us <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative overflow-visible min-h-[1000px] flex flex-col items-center">
+        <!-- Background Video -->
+        <video 
+            id="hero-video"
+            class="absolute left-0 w-full h-auto object-contain z-0 pointer-events-none" 
+            style="top: 20%; min-height: 800px;"
+            autoplay loop muted playsinline
+            poster="hero.png"
+        >
+            <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260307_083826_e938b29f-a43a-41ec-a153-3d4730578ab8.mp4" type="video/mp4">
+        </video>
+        
+        <!-- Overlays -->
+        <div class="absolute inset-0 bg-black/10 z-0"></div>
+        <div class="absolute bottom-0 left-0 right-0 h-[300px] video-overlay-bottom z-0"></div>
+
+        <!-- Content -->
+        <div class="relative z-10 text-center flex flex-col items-center pt-[200px] px-6 max-w-5xl">
+            <!-- Badge -->
+            <div class="liquid-glass rounded-full px-1.5 py-1.5 mb-8 flex items-center gap-3">
+                <span class="bg-white text-black rounded-full px-4 py-1 text-[11px] font-black uppercase tracking-tighter">Event</span>
+                <span class="text-xs font-semibold text-white/90 pr-4">2026 ABLE CANVAS AI Extravaganza</span>
+            </div>
+
+            <!-- Heading (BlurText) -->
+            <h1 class="blur-text-trigger text-6xl md:text-8xl lg:text-[8rem] font-heading italic text-foreground leading-[0.85] tracking-[-5px] mb-12">
+                그들이 바라보는 세계!
+            </h1>
+
+            <!-- Subtext -->
+            <p class="hero-subtext opacity-0 text-lg md:text-xl text-white/80 font-body font-light leading-relaxed max-w-2xl mb-12">
+                기술로 허문 장애의 벽! 누구에게나 열린 무한한 가능성!
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="hero-ctas opacity-0 flex items-center gap-6">
+                <button class="liquid-glass-strong rounded-full px-10 py-5 flex items-center gap-3 text-white text-lg font-bold hover:scale-105 transition-transform shadow-2xl">
+                    AI+Human ART <i data-lucide="sparkles" class="w-5 h-5"></i>
+                </button>
+                <button class="flex items-center gap-3 text-white/90 hover:text-white transition-colors">
+                    <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center shadow-lg">
+                        <i data-lucide="play" class="text-black fill-current w-5 h-5 ml-1"></i>
+                    </div>
+                    <span class="text-base font-semibold">Watch the Story</span>
+                </button>
+            </div>
+
+            <!-- Partners Bar -->
+            <div class="mt-40 flex flex-col items-center gap-8 w-full">
+                <div class="liquid-glass rounded-full px-6 py-2 text-[10px] text-white/50 uppercase tracking-widest font-bold">
+                    Trusted by the teams behind
+                </div>
+                <div class="flex flex-wrap justify-center gap-12 md:gap-24">
+                    <span class="text-2xl md:text-4xl font-heading italic text-white/40 hover:text-white transition-colors cursor-default">Stripe</span>
+                    <span class="text-2xl md:text-4xl font-heading italic text-white/40 hover:text-white transition-colors cursor-default">Vercel</span>
+                    <span class="text-2xl md:text-4xl font-heading italic text-white/40 hover:text-white transition-colors cursor-default">Linear</span>
+                    <span class="text-2xl md:text-4xl font-heading italic text-white/40 hover:text-white transition-colors cursor-default">Notion</span>
+                    <span class="text-2xl md:text-4xl font-heading italic text-white/40 hover:text-white transition-colors cursor-default">Figma</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Start Section -->
+    <section class="relative min-h-[800px] flex items-center justify-center overflow-hidden">
+        <video id="video-start" class="absolute inset-0 w-full h-full object-cover z-0"></video>
+        <div class="absolute inset-0 bg-black/40 z-0"></div>
+        <div class="absolute top-0 left-0 right-0 h-[200px] video-overlay-top z-0"></div>
+        <div class="absolute bottom-0 left-0 right-0 h-[200px] video-overlay-bottom z-0"></div>
+
+        <div class="relative z-10 text-center flex flex-col items-center px-6 max-w-4xl">
+            <div class="liquid-glass rounded-full px-4 py-1.5 text-[10px] font-bold text-white uppercase tracking-widest mb-6">Artistic Journey</div>
+            <h2 class="text-5xl md:text-7xl font-heading italic tracking-tight leading-[0.9] mb-6">상상이 현실이 되는 곳.<br>에이블 캔버스.</h2>
+            <p class="text-white/60 font-body font-light text-base md:text-xl mb-10 max-w-2xl">
+                장애라는 제약을 넘어, AI 기술과 인간의 감성이 만납니다. 우리는 보이지 않는 것을 그리고, 들리지 않는 것을 노래하며, 무한한 예술의 세계를 확장합니다.
+            </p>
+            <button class="liquid-glass-strong rounded-full px-10 py-4 text-white font-medium hover:scale-105 transition-transform">
+                Explore the Gallery
+            </button>
+        </div>
+    </section>
+
+    <!-- Features Chess -->
+    <section id="work" class="py-32 px-8 lg:px-24 flex flex-col gap-40 bg-black">
+        <div class="text-center mb-10">
+            <div class="liquid-glass inline-block rounded-full px-4 py-1.5 text-[10px] font-bold text-white uppercase tracking-widest mb-6">Creative Power</div>
+            <h2 class="text-4xl md:text-6xl font-heading italic text-white tracking-tight leading-[0.9]">제약 없는 창조. 무한한 영감.</h2>
+        </div>
+
+        <div class="flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
+            <div class="flex-1 space-y-8">
+                <h3 class="text-3xl md:text-5xl font-heading italic text-white leading-tight">AI로 그리는<br>장애 없는 예술.</h3>
+                <p class="text-white/60 text-lg leading-relaxed max-w-md">
+                    신체적 제약은 더 이상 창작의 걸림돌이 아닙니다. AI는 아티스트의 의도를 읽고, 가장 정교하고 아름다운 형태의 예술로 승화시킵니다.
+                </p>
+                <button class="liquid-glass-strong rounded-full px-8 py-3 text-white font-medium">Learn more</button>
+            </div>
+            <div class="flex-1 lg:max-w-xl liquid-glass rounded-3xl overflow-hidden shadow-2xl p-2 bg-white/5">
+                <video 
+                    id="creative-video"
+                    class="w-full h-auto rounded-2xl" 
+                    autoplay loop muted playsinline
+                >
+                    <source src="vedeo.mp4" type="video/mp4">
+                </video>
+            </div>
+        </div>
+
+        <div class="flex flex-col lg:flex-row-reverse items-center gap-16 lg:gap-24">
+            <div class="flex-1 space-y-8">
+                <h3 class="text-3xl md:text-5xl font-heading italic text-white leading-tight">함께 만드는<br>미래의 캔버스.</h3>
+                <p class="text-white/60 text-lg leading-relaxed max-w-md">
+                    에이블 캔버스는 단순한 도구를 넘어 협업 파트너가 됩니다. 아티스트와 AI가 교감하며 탄생시키는 새로운 장르의 미디어 아트를 경험하세요.
+                </p>
+                <button class="liquid-glass-strong rounded-full px-8 py-3 text-white font-medium">See how it works</button>
+            </div>
+            <div class="flex-1 lg:max-w-xl liquid-glass rounded-3xl overflow-hidden shadow-2xl p-2 bg-white/5">
+                <img src="https://motionsites.ai/assets/hero-wealth-preview-B70idl_u.gif" alt="Art 2" class="w-full h-auto rounded-2xl">
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Grid -->
+    <section id="services" class="py-32 px-8 lg:px-24 bg-black">
+        <div class="text-center mb-20">
+            <div class="liquid-glass inline-block rounded-full px-4 py-1.5 text-[10px] font-bold text-white uppercase tracking-widest mb-6">Our Values</div>
+            <h2 class="text-4xl md:text-6xl font-heading italic text-white tracking-tight leading-[0.9]">예술을 넘어서는 혁신.</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="liquid-glass rounded-3xl p-8 space-y-6 hover:bg-white/[0.03] transition-colors group">
+                <div class="liquid-glass-strong rounded-full w-12 h-12 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <i data-lucide="zap" class="text-white w-5 h-5"></i>
+                </div>
+                <h4 class="text-xl font-heading italic text-white">Infinite Potential</h4>
+                <p class="text-white/50 text-sm leading-relaxed">누구나 아티스트가 될 수 있는 세상을 만듭니다. 기술은 그 가능성을 열어주는 열쇠입니다.</p>
+            </div>
+            <div class="liquid-glass rounded-3xl p-8 space-y-6 hover:bg-white/[0.03] transition-colors group">
+                <div class="liquid-glass-strong rounded-full w-12 h-12 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <i data-lucide="palette" class="text-white w-5 h-5"></i>
+                </div>
+                <h4 class="text-xl font-heading italic text-white">Barrier-Free Design</h4>
+                <p class="text-white/50 text-sm leading-relaxed">사용자 경험에서 모든 물리적, 심리적 장벽을 제거합니다. 포용적인 디자인이 우리의 핵심입니다.</p>
+            </div>
+            <div class="liquid-glass rounded-3xl p-8 space-y-6 hover:bg-white/[0.03] transition-colors group">
+                <div class="liquid-glass-strong rounded-full w-12 h-12 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <i data-lucide="bar-chart-3" class="text-white w-5 h-5"></i>
+                </div>
+                <h4 class="text-xl font-heading italic text-white">Impactful Art</h4>
+                <p class="text-white/50 text-sm leading-relaxed">단순한 감상을 넘어, 사회적 메시지를 던지는 예술 활동을 지원합니다. 변화를 이끄는 창작을 지향합니다.</p>
+            </div>
+            <div class="liquid-glass rounded-3xl p-8 space-y-6 hover:bg-white/[0.03] transition-colors group">
+                <div class="liquid-glass-strong rounded-full w-12 h-12 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <i data-lucide="shield" class="text-white w-5 h-5"></i>
+                </div>
+                <h4 class="text-xl font-heading italic text-white">Sustainable Future</h4>
+                <p class="text-white/50 text-sm leading-relaxed">AI와 인간의 공존을 통한 지속 가능한 예술 생태계를 구축합니다. 공정한 기술 활용을 약속합니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section id="process" class="relative min-h-[700px] flex items-center justify-center overflow-hidden px-6">
+        <video id="video-stats" class="absolute inset-0 w-full h-full object-cover z-0 grayscale opacity-40"></video>
+        <div class="absolute inset-0 bg-black/60 z-0"></div>
+        <div class="absolute top-0 left-0 right-0 h-[200px] video-overlay-top z-0"></div>
+        <div class="absolute bottom-0 left-0 right-0 h-[200px] video-overlay-bottom z-0"></div>
+
+        <div class="relative z-10 w-full max-w-6xl">
+            <div class="liquid-glass rounded-[3rem] p-12 md:p-20">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-12 md:gap-16">
+                    <div class="text-center lg:text-left">
+                        <div class="text-5xl md:text-7xl font-heading italic text-white mb-2">1,200+</div>
+                        <div class="text-white/50 text-xs uppercase tracking-widest font-bold">Artworks Created</div>
+                    </div>
+                    <div class="text-center lg:text-left">
+                        <div class="text-5xl md:text-7xl font-heading italic text-white mb-2">150+</div>
+                        <div class="text-white/50 text-xs uppercase tracking-widest font-bold">Artists Empowered</div>
+                    </div>
+                    <div class="text-center lg:text-left">
+                        <div class="text-5xl md:text-7xl font-heading italic text-white mb-2">32</div>
+                        <div class="text-white/50 text-xs uppercase tracking-widest font-bold">Exhibitions Worldwide</div>
+                    </div>
+                    <div class="text-center lg:text-left">
+                        <div class="text-5xl md:text-7xl font-heading italic text-white mb-2">0</div>
+                        <div class="text-white/50 text-xs uppercase tracking-widest font-bold">Barriers Left</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-32 px-8 lg:px-24 bg-black">
+        <div class="text-center mb-20">
+            <div class="liquid-glass inline-block rounded-full px-4 py-1.5 text-[10px] font-bold text-white uppercase tracking-widest mb-6">Voice of Artists</div>
+            <h2 class="text-4xl md:text-6xl font-heading italic text-white tracking-tight leading-[0.9]">우리와 함께 걷는 사람들.</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="liquid-glass rounded-3xl p-10 space-y-8">
+                <p class="text-white/80 text-lg font-body font-light italic leading-relaxed">
+                    "에이블 캔버스는 제 손이 닿지 않는 곳까지 제 상상력을 연결해 주었습니다. 이제 저는 온전히 창작에만 몰입할 수 있습니다."
+                </p>
+                <div>
+                    <div class="text-white font-medium">김민준</div>
+                    <div class="text-white/40 text-xs uppercase tracking-widest">디지털 아티스트</div>
+                </div>
+            </div>
+            <div class="liquid-glass rounded-3xl p-10 space-y-8">
+                <p class="text-white/80 text-lg font-body font-light italic leading-relaxed">
+                    "AI가 예술의 적이 아닌, 가장 훌륭한 조력자가 될 수 있다는 것을 에이블 캔버스를 통해 깨달았습니다."
+                </p>
+                <div>
+                    <div class="text-white font-medium">박소담</div>
+                    <div class="text-white/40 text-xs uppercase tracking-widest">추상화 작가</div>
+                </div>
+            </div>
+            <div class="liquid-glass rounded-3xl p-10 space-y-8">
+                <p class="text-white/80 text-lg font-body font-light italic leading-relaxed">
+                    "장벽 없는 기술이 선사하는 감동은 그 무엇과도 비교할 수 없습니다. 이 놀라운 여정에 동참하게 되어 기쁩니다."
+                </p>
+                <div>
+                    <div class="text-white font-medium">이준호</div>
+                    <div class="text-white/40 text-xs uppercase tracking-widest">미디어 아트 디렉터</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA + Footer -->
+    <section id="pricing" class="relative min-h-[900px] flex flex-col items-center justify-center overflow-hidden">
+        <video id="video-footer" class="absolute inset-0 w-full h-full object-cover z-0"></video>
+        <div class="absolute inset-0 bg-black/50 z-0"></div>
+        <div class="absolute top-0 left-0 right-0 h-[200px] video-overlay-top z-0"></div>
+
+        <div class="relative z-10 text-center flex flex-col items-center px-6 max-w-4xl py-20">
+            <h2 class="text-6xl md:text-8xl font-heading italic text-white tracking-tight leading-[0.85] mb-10">모두를 위한<br>캔버스, 지금 시작하세요.</h2>
+            <p class="text-white/70 text-lg md:text-xl font-body font-light max-w-2xl mb-12">
+                우리는 예술이 세상을 바꿀 수 있다고 믿습니다. 에이블 캔버스와 함께 무한한 가능성의 세계로 나아가세요.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center gap-6">
+                <button class="liquid-glass-strong rounded-full px-12 py-5 text-lg text-white font-bold hover:scale-105 transition-transform shadow-2xl">
+                    Join the Community
+                </button>
+                <button class="bg-white text-black rounded-full px-12 py-5 text-lg font-bold hover:bg-white/90 transition-all">
+                    View Artworks
+                </button>
+            </div>
+
+            <div class="mt-40 pt-10 border-t border-white/10 w-full flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-white/40 text-[10px] uppercase tracking-widest font-bold">
+                    &copy; 2026 ABLE CANVAS. All rights reserved.
+                </div>
+                <div class="flex items-center gap-8">
+                    <a href="#" class="text-white/40 text-[10px] uppercase tracking-widest font-bold hover:text-white transition-colors">Privacy</a>
+                    <a href="#" class="text-white/40 text-[10px] uppercase tracking-widest font-bold hover:text-white transition-colors">Terms</a>
+                    <a href="#" class="text-white/40 text-[10px] uppercase tracking-widest font-bold hover:text-white transition-colors">Contact</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        lucide.createIcons();
+
+        function setupBlurText() {
+            const heading = document.querySelector('.blur-text-trigger');
+            if (!heading) return;
+
+            const text = heading.innerText;
+            heading.innerHTML = '';
+            heading.classList.add('animate-blur-text');
+
+            const words = text.split(' ');
+            words.forEach((word, index) => {
+                const span = document.createElement('span');
+                span.innerText = word + ' ';
+                span.style.animationDelay = `${100 + (index * 150)}ms`;
+                heading.appendChild(span);
+            });
+
+            setTimeout(() => {
+                const subtext = document.querySelector('.hero-subtext');
+                subtext.style.transition = 'all 1s ease-out';
+                subtext.style.opacity = '1';
+                subtext.style.filter = 'blur(0)';
+                subtext.style.transform = 'translateY(0)';
+            }, 800);
+
+            setTimeout(() => {
+                const ctas = document.querySelector('.hero-ctas');
+                ctas.style.transition = 'all 1s ease-out';
+                ctas.style.opacity = '1';
+                ctas.style.transform = 'translateY(0)';
+            }, 1100);
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    setupBlurText();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        observer.observe(document.querySelector('.blur-text-trigger'));
+
+        function setupHlsVideo(id, url) {
+            const video = document.getElementById(id);
+            if (Hls.isSupported()) {
+                const hls = new Hls();
+                hls.loadSource(url);
+                hls.attachMedia(video);
+                hls.on(Hls.Events.MANIFEST_PARSED, function() {
+                    video.play();
+                });
+            } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+                video.src = url;
+                video.addEventListener('loadedmetadata', function() {
+                    video.play();
+                });
+            }
+            video.muted = true;
+            video.loop = true;
+            video.setAttribute('playsinline', '');
+        }
+
+        setupHlsVideo('video-start', 'https://stream.mux.com/9JXDljEVWYwWu01PUkAemafDugK89o01BR6zqJ3aS9u00A.m3u8');
+        setupHlsVideo('video-stats', 'https://stream.mux.com/NcU3HlHeF7CUL86azTTzpy3Tlb00d6iF3BmCdFslMJYM.m3u8');
+        setupHlsVideo('video-footer', 'https://stream.mux.com/8wrHPCX2dC3msyYU9ObwqNdm00u3ViXvOSHUMRYSEe5Q.m3u8');
+
+        // Set playback rate to 1.3x for all videos
+        document.querySelectorAll('video').forEach(video => {
+            video.playbackRate = 1.3;
+            // For HLS videos, we might need to set it after playback starts
+            video.addEventListener('play', () => {
+                video.playbackRate = 1.3;
+            });
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

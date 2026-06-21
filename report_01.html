@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>장애인 커뮤니티 은닉 니즈 발굴 및 BM 도출 보고서</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Noto Sans KR', sans-serif; font-size: 13px; line-height: 1.3; color: #000; background: #fff; }
+  .container { max-width: 900px; margin: 0 auto; padding: 40px; }
+
+  .cover { border-bottom: 2px solid #000; margin-bottom: 48px; padding-bottom: 32px; padding-top: 40px; }
+  .cover h1 { font-size: 22px; font-weight: bold; margin-bottom: 16px; }
+  .cover .meta { font-size: 13px; line-height: 2.2; }
+
+  .chapter { font-size: 16px; font-weight: bold; border-bottom: 2px solid #000; padding-bottom: 6px; margin: 48px 0 20px; }
+  .section { font-size: 14px; font-weight: bold; margin: 28px 0 10px; }
+  .table-label { font-size: 13px; font-weight: bold; margin-bottom: 6px; }
+
+  table { width: 100%; border-collapse: collapse; margin-bottom: 28px; font-size: 12.5px; }
+  th { font-weight: bold; background: #fff; border: 1px solid #ccc; padding: 7px 10px; text-align: left; vertical-align: middle; }
+  td { border: 1px solid #ccc; padding: 7px 10px; vertical-align: middle; background: #fff; }
+  td.group-label { font-weight: bold; vertical-align: top; padding-top: 10px; }
+
+  .token-table td.stage { font-weight: bold; vertical-align: middle; }
+  .token-table td.token-items { vertical-align: top; line-height: 1.9; }
+  .token-table td.token-items .total { font-weight: bold; }
+  .token-table tr.total-row td { font-weight: bold; }
+  .token-table td.center { text-align: center; vertical-align: middle; }
+
+  .needs-block { margin-bottom: 24px; }
+  .needs-block h3 { font-size: 13px; font-weight: bold; margin-bottom: 8px; }
+  .needs-block p { line-height: 1.8; }
+
+  .bm-card { border: 1px solid #ccc; padding: 16px 20px; margin-bottom: 20px; }
+  .bm-card h3 { font-size: 13px; font-weight: bold; margin-bottom: 10px; border-bottom: 1px solid #ccc; padding-bottom: 6px; }
+  .bm-card dl { display: grid; grid-template-columns: 120px 1fr; gap: 7px 12px; }
+  .bm-card dt { font-weight: bold; }
+  .bm-card dd { margin: 0; line-height: 1.6; }
+
+  /* 모바일 */
+  @media (max-width: 600px) {
+    .container { padding: 16px; }
+    .cover h1 { font-size: 16px; }
+    table { font-size: 11px; }
+    th, td { padding: 5px 6px; }
+    .token-table th:first-child { width: 52px !important; }
+    .token-table th:nth-child(3), .token-table th:nth-child(4), .token-table th:nth-child(5) { width: 50px !important; }
+    .token-table td.stage { width: 52px !important; min-width: 0; font-size: 10px; }
+    .token-table td.center { width: 50px !important; font-size: 10px !important; padding: 4px 2px; white-space: nowrap; }
+    .token-table .sonnet-label { display: none; }
+    .token-table td.token-items { font-size: 11px; }
+    .post-id-col { width: 48px !important; font-size: 11px; }
+    .bm-card dl { grid-template-columns: 68px 1fr; gap: 6px 8px; font-size: 11px; }
+  }
+
+  @media print {
+    body { font-size: 11px; }
+    .container { padding: 0; max-width: 100%; }
+    .chapter { page-break-before: always; }
+    .chapter:first-of-type { page-break-before: avoid; }
+    .bm-card { page-break-inside: avoid; }
+    table { page-break-inside: avoid; }
+    @page { size: A4; margin: 20mm 18mm; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- 표지 -->
+  <div class="cover">
+    <h1>장애인 커뮤니티 은닉 니즈 발굴 및 BM 도출 보고서</h1>
+    <div class="meta">
+      데이터 출처: 브이드림 네이버 카페 자유게시판 크롤링<br>
+      분석 기간: 2026.03.27. ~ 2026.05.30.<br>
+      분석 건수: 30건 / 최신순<br>
+      post_id 범위: 12871 ~ 12961<br>
+      작성일: 2026.06.04.
+    </div>
+  </div>
+
+  <!-- 1장 -->
+  <div class="chapter">1장. 분석 개요</div>
+
+  <div class="table-label">데이터 요약</div>
+  <table>
+    <thead>
+      <tr><th style="width:100px">구분</th><th style="width:140px">항목</th><th>값</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="group-label" rowspan="3">데이터 범위</td><td>분석 기간</td><td>2026.03.27. ~ 2026.05.30.</td></tr>
+      <tr><td>post_id 범위</td><td>12871 ~ 12961</td></tr>
+      <tr><td>선택 건수</td><td>30건 / 최신순</td></tr>
+      <tr><td class="group-label" rowspan="3">실측 데이터</td><td>건당 평균 글자 수</td><td>1,333자</td></tr>
+      <tr><td>총 글자 수</td><td>39,979자</td></tr>
+      <tr><td>토큰 변환 기준</td><td>1토큰 ≈ 1.5자</td></tr>
+    </tbody>
+  </table>
+
+  <div class="table-label">소모 토큰 정리</div>
+  <table class="token-table">
+    <thead>
+      <tr>
+        <th style="width:120px">단계</th>
+        <th >토큰 소모</th>
+        <th style="width:66px">Pro %</th>
+        <th style="width:66px">API $</th>
+        <th style="width:66px">API ₩</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="stage" rowspan="4">1회차<br><span class="sonnet-label">(Sonnet 4.6)</span></td>
+        <td class="token-items">Input: ~26,653</td>
+        <td class="center" rowspan="4">~72%</td>
+        <td class="center" rowspan="4">~$0.10</td>
+        <td class="center" rowspan="4">~₩138</td>
+      </tr>
+      <tr><td class="token-items">프롬프트: ~2,000</td></tr>
+      <tr><td class="token-items">Output: ~3,000</td></tr>
+      <tr><td class="token-items"><span class="total">합계: ~31,653</span></td></tr>
+      <tr>
+        <td class="stage" rowspan="3">2회차<br><span class="sonnet-label">(Sonnet 4.6)</span></td>
+        <td class="token-items">Input(전회): ~3,000</td>
+        <td class="center" rowspan="3">~11%</td>
+        <td class="center" rowspan="3">~$0.05</td>
+        <td class="center" rowspan="3">~₩69</td>
+      </tr>
+      <tr><td class="token-items">Output: ~1,500</td></tr>
+      <tr><td class="token-items"><span class="total">합계: ~5,000</span></td></tr>
+      <tr>
+        <td class="stage" rowspan="3">3회차<br><span class="sonnet-label">(Sonnet 4.6)</span></td>
+        <td class="token-items">Input(전회): ~1,500</td>
+        <td class="center" rowspan="3">~9%</td>
+        <td class="center" rowspan="3">~$0.05</td>
+        <td class="center" rowspan="3">~₩69</td>
+      </tr>
+      <tr><td class="token-items">Output: ~2,000</td></tr>
+      <tr><td class="token-items"><span class="total">합계: ~4,000</span></td></tr>
+      <tr class="total-row">
+        <td>합계</td>
+        <td>~40,653 토큰</td>
+        <td class="center">누적 ~92%</td>
+        <td class="center">~$0.20</td>
+        <td class="center">~₩276</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 2장 -->
+  <div class="chapter">2장. 1회차 분석 — 주제 분류 및 게시물 요약</div>
+  <p style="margin-bottom:20px; font-size:12.5px;">
+    분석 범위: 2026.03.27. ~ 2026.05.30. / post_id 12871 ~ 12961 / 총 30건
+  </p>
+  <p style="margin-bottom:20px; font-size:12.5px; line-height:1.8;">
+    30건을 내용·맥락 기반으로 귀납 분류한 결과 3개 주제 클러스터가 도출되었다.
+  </p>
+
+  <div class="section">주제 1: 일상·건강·여가</div>
+  <table>
+    <thead><tr><th class="post-id-col" style="width:100px">id</th><th>요약 내용</th></tr></thead>
+    <tbody>
+      <tr><td class="post-id-col">12872</td><td>1년 새 20kg 증량, 헬스PT 추천 요청 → 공원 산책·식단 조언 다수</td></tr>
+      <tr><td class="post-id-col">12873</td><td>합창 피아노 반주 연습 영상 공유, 칭찬 댓글 교류</td></tr>
+      <tr><td class="post-id-col">12886</td><td>오랜만 인사 + 벚꽃 구경 사진 공유, 재택근무 중 봄 나들이</td></tr>
+      <tr><td class="post-id-col">12887</td><td>공원 벚꽃 풍경 묘사, 스트레스·몸 변화 해소용 산책 루틴 언급</td></tr>
+      <tr><td class="post-id-col">12891</td><td>튤립·벚꽃 사진 공유, 과거 해외여행(일본·대만·싱가포르) 추억 대화</td></tr>
+      <tr><td class="post-id-col">12909</td><td>주민센터 앞 튤립 사진 공유, 여름 폭염·자외선 건강 당부</td></tr>
+      <tr><td class="post-id-col">12912</td><td>경복궁 나들이 사진 공유(근정전·경회루 등), 혼자 사진 찍는 취미</td></tr>
+      <tr><td class="post-id-col">12913</td><td>국립현대미술관 방문 후기, 층간소음·수면 부족·산책 시간대 고충</td></tr>
+      <tr><td class="post-id-col">12926</td><td>베란다 노을 사진 공유, 어린이날 조카 선물·중국집 외식 이야기</td></tr>
+      <tr><td class="post-id-col">12928</td><td>초록 나무 사진 공유, 증권회사 통장 개설 외출 경험 공유</td></tr>
+      <tr><td class="post-id-col">12944</td><td>문화생활(미술관) 후기, 층간소음·수면 패턴·산책 고충 상세 토로</td></tr>
+      <tr><td class="post-id-col">12951</td><td>메꽃·애기똥풀 사진 공유, 짧은 칭찬 댓글 교류</td></tr>
+      <tr><td class="post-id-col">12956</td><td>층간소음으로 새벽 산책 불가, 아침 6시 산책 루틴 변경 공유</td></tr>
+      <tr><td class="post-id-col">12957</td><td>폭염·열대야 뉴스 공유, 여름철 건강 걱정 + 층간소음 언급</td></tr>
+      <tr><td class="post-id-col">12960</td><td>장미꽃 사진·구글포토 누끼 기능 공유, 벽 누수 피해 실시간 공유</td></tr>
+    </tbody>
+  </table>
+
+  <div class="section">주제 2: 근무·취업·계약</div>
+  <table>
+    <thead><tr><th class="post-id-col" style="width:100px">id</th><th>요약 내용</th></tr></thead>
+    <tbody>
+      <tr><td class="post-id-col">12871</td><td>3주 만에 세 번째 새 회사 연결 소식 공유, 기업명 비공개</td></tr>
+      <tr><td class="post-id-col">12890</td><td>한 주 평일 업무 독려 + 환절기 건강 당부, 세 번째 기업 재택 중</td></tr>
+      <tr><td class="post-id-col">12892</td><td>브이드림 계약 1년 후 사기업 재취업(수습 3개월 후 정규직 가능) 후기</td></tr>
+      <tr><td class="post-id-col">12902</td><td>봄 낮 기온 상승 속 외출·산책 + 세 번째 기업 4월 한 달 경과 언급</td></tr>
+      <tr><td class="post-id-col">12923</td><td>2월 계약 종료 후 재취업 대기 중, 음악 직종 채용 부재 토로</td></tr>
+      <tr><td class="post-id-col">12935</td><td>공휴일 재택 근무 여부 질문, 빨간날 전원 휴무 확인</td></tr>
+      <tr><td class="post-id-col">12942</td><td>신규 가입 후 이력서 제출·담당자 확인 절차 문의, 선배 회원 답변</td></tr>
+    </tbody>
+  </table>
+
+  <div class="section">주제 3: 수급·복지·제도</div>
+  <table>
+    <thead><tr><th class="post-id-col" style="width:100px">id</th><th>요약 내용</th></tr></thead>
+    <tbody>
+      <tr><td class="post-id-col">12893</td><td>교통약자 지하철 이용 경험 설문 참여 요청(단국대 앱 개발 프로젝트)</td></tr>
+      <tr><td class="post-id-col">12907</td><td>휠체어 이용자 영화관 경험 개선 설문 참여 요청(거꾸로캠퍼스 프로젝트)</td></tr>
+      <tr><td class="post-id-col">12913-발달</td><td>2026 발달장애인 권역별 기능경기대회 정보 공유(~5/4)</td></tr>
+      <tr><td class="post-id-col">12931</td><td>유가 상승·미-이 전쟁 관련 생활 물가 걱정, 주식·증권 통장 관련 대화</td></tr>
+      <tr><td class="post-id-col">12943</td><td>장애인 미술 포트폴리오(소묘) 가능 여부 문의, 직종별 정보 부족 확인</td></tr>
+      <tr><td class="post-id-col">12944-수급</td><td>수급자 취업 시 생계급여 삭감 우려, 실제 사례 공유(월급+연금→생계급여 18만원)</td></tr>
+      <tr><td class="post-id-col">12945</td><td>중증·수급자 3시간 근무 가능 여부 질문, 브이드림 공식 답변 및 유연 근무 재문의</td></tr>
+      <tr><td class="post-id-col">12946</td><td>독거 중증장애인, 취업 시 수급비 삭감 계산 혼란(AI 활용 시뮬레이션)</td></tr>
+      <tr><td class="post-id-col">12961</td><td>책나래 서비스(도서 택배 대출) 소개, 외출 어려운 중증장애인 대상</td></tr>
+    </tbody>
+  </table>
+
+  <!-- 3장 -->
+  <div class="chapter">3장. 2회차 분석 — 주제별 은닉 니즈 도출</div>
+
+  <div class="needs-block">
+    <h3>주제 1: 일상·건강·여가</h3>
+    <p>장애인 회원들은 공원 산책, 사진 촬영, 문화시설 방문, 피아노 연주 등 다양한 여가 활동을 적극적으로 공유하며 일상의 즐거움을 나누고자 한다. 그러나 층간소음, 폭염, 체력 저하, 혼자라는 외로움이 반복적으로 언급되며 활동 지속성을 방해하는 요소로 작용하고 있다. 특히 건강 관리(체중 증량, 수면 부족, 폭염 대비)에 대한 실질적 정보 수요가 크지만 현재는 커뮤니티 내 비전문가 조언에 의존하는 상황이다. 장애 유형별로 접근 가능한 여가·건강 관리 정보를 큐레이션해주는 채널이나, 함께 취미를 즐길 수 있는 온·오프라인 연결 공간에 대한 은닉 수요가 높다.</p>
+  </div>
+
+  <div class="needs-block">
+    <h3>주제 2: 근무·취업·계약</h3>
+    <p>회원들은 계약 종료 후 재취업 공백, 수습 후 정규직 전환, 음악 등 특수 직종의 채용 부재 등 취업 이후 근무 지속성에 대한 불안을 공유한다. 신규 회원의 플랫폼 이용 절차(이력서 제출 → 담당자 검토 → 면접)에 대한 이해 부족도 반복 등장하며, 이는 온보딩 정보 접근성의 문제를 보여준다. 또한 계약직 반복 경험자들이 서로의 경험을 비공식적으로 공유하는 패턴이 뚜렷하여, 근무 경험 및 기업 후기를 안전하게 공유할 수 있는 익명 채널에 대한 잠재 수요가 존재한다.</p>
+  </div>
+
+  <div class="needs-block">
+    <h3>주제 3: 수급·복지·제도</h3>
+    <p>수급자 장애인들이 취업과 수급비 감소 간의 관계를 명확히 이해하지 못해 취업 자체를 망설이는 상황이 반복적으로 나타난다. AI에게 직접 시뮬레이션을 묻거나, 커뮤니티 내 다른 회원의 실경험에 의존해 의사결정을 하는 경우가 많아 정확한 정보 부재가 심각한 문제로 작용한다. 또한 책나래 서비스처럼 외출이 어려운 중증장애인을 위한 생활 서비스에 대한 관심도 높다. 제도 정보(수급비 감소 계산, 3시간 근무 적용 기준, 장애인 연금 연동 등)를 개인 상황에 맞게 시뮬레이션해주는 도구에 대한 미충족 수요가 매우 크다.</p>
+  </div>
+
+  <!-- 4장 -->
+  <div class="chapter">4장. 3회차 분석 — 통합 BM 제안</div>
+  <p style="margin-bottom:24px; font-size:12.5px; line-height:1.8;">
+    수요 규모·반복성·실행 가능성 기준으로 우선순위를 정해 3개 BM을 제안한다. 모든 니즈에 BM이 있을 필요는 없으며 빠른 MVP 검증이 가능한 것을 우선 선정하였다.
+  </p>
+
+  <div class="bm-card">
+    <h3>BM 1: 수급·복지 제도 개인 맞춤 시뮬레이터</h3>
+    <dl>
+      <dt>타겟 니즈</dt><dd>주제 3 — 수급자 취업 시 급여 삭감 불안</dd>
+      <dt>핵심 가설</dt><dd>수급자 장애인이 취업 전 수급비 변화를 정확히 계산할 수 있다면 취업 결정 전환율이 높아진다</dd>
+      <dt>제안 서비스</dt><dd>생계급여·장애인연금·주거급여 조건 입력 → 취업 시 수급비 변화 자동 계산 + 3시간/6시간 근무 시나리오 비교</dd>
+      <dt>MVP 방식</dt><dd>카카오톡 챗봇 또는 단순 웹 계산기로 2주 내 출시 → 브이드림 신규 회원 온보딩 시 연계</dd>
+      <dt>수익 모델</dt><dd>브이드림 플랫폼 내 무료 제공(회원 유입·전환율 상승) / 복지관·고용공단 B2B 라이선스</dd>
+      <dt>검증 기간</dt><dd>4주 내 MVP 반응 확인 가능</dd>
+    </dl>
+  </div>
+
+  <div class="bm-card">
+    <h3>BM 2: 장애인 맞춤 여가·건강 정보 큐레이션 서비스</h3>
+    <dl>
+      <dt>타겟 니즈</dt><dd>주제 1 — 체중·수면·폭염 등 건강 관리 정보 수요</dd>
+      <dt>핵심 가설</dt><dd>장애 유형별로 접근 가능한 여가·건강 정보를 정기 제공하면 커뮤니티 체류시간과 만족도가 증가한다</dd>
+      <dt>제안 서비스</dt><dd>장애 유형·거주지·이동 가능 여부 입력 → 주 1회 맞춤 콘텐츠 발송(운동법, 문화시설 무장벽 정보, 계절별 건강 팁)</dd>
+      <dt>MVP 방식</dt><dd>기존 카페 게시판에 주 1회 큐레이션 콘텐츠 게시 → 조회수·댓글 반응 측정 (2주)</dd>
+      <dt>수익 모델</dt><dd>헬스케어·보조기기 업체 스폰서십 / 콘텐츠 구독 모델</dd>
+      <dt>검증 기간</dt><dd>2주 내 콘텐츠 반응 측정 가능</dd>
+    </dl>
+  </div>
+
+  <div class="bm-card">
+    <h3>BM 3: 근무 경험 익명 후기 플랫폼</h3>
+    <dl>
+      <dt>타겟 니즈</dt><dd>주제 2 — 계약직 반복, 기업 후기 비공식 공유 패턴</dd>
+      <dt>핵심 가설</dt><dd>장애인 재택근무 경험자들이 익명으로 기업 후기를 남길 수 있다면 신규 구직자 매칭 정확도가 높아진다</dd>
+      <dt>제안 서비스</dt><dd>브이드림 연계 기업별 익명 후기(업무강도·장애 배려도·계약 조건 평점) + 신규 회원 매칭 참고 데이터로 활용</dd>
+      <dt>MVP 방식</dt><dd>구글폼 익명 후기 수집 → 카페 게시판 월간 요약 게시 (운영 비용 0원, 3주 내 첫 사이클)</dd>
+      <dt>수익 모델</dt><dd>구인 기업 대상 유료 배지(배려 기업 인증) / 채용 광고 연계</dd>
+      <dt>검증 기간</dt><dd>3주 내 첫 후기 사이클 완료</dd>
+    </dl>
+  </div>
+
+</div>
+</body>
+</html>
